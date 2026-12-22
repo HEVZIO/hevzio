@@ -62,7 +62,7 @@ export default function Home() {
           <Galaxy hueShift={250} saturation={0.35} density={1.2} glowIntensity={0.35} twinkleIntensity={0.5} starSpeed={0.3} rotationSpeed={0.04} mouseRepulsion repulsionStrength={1.5} />
         </div>
         <div className="hero-center">
-          <p className="kicker"><ShinyText text="Est. 2000 · Offline on purpose" color="#a49dbd" shineColor="#ffffff" speed={3} /></p>
+          <p className="kicker"><ShinyText text="Est. 2026 · Offline on purpose" color="#a49dbd" shineColor="#ffffff" speed={3} /></p>
           <h1 className="word">
             <DecryptedText text="HEVZIO" animateOn="view" sequential revealDirection="start" speed={60} characters="HEVZIO✦★☆*+#" />
           </h1>
@@ -77,7 +77,7 @@ export default function Home() {
       </section>
 
       <div className="marquee" aria-hidden="true">
-        <ScrollVelocity texts={['OFFLINE ON PURPOSE ✦ HEVZIO ✦ AFTER HOURS ✦ ', 'NIGHT-SKY DYED ✦ QUIET STARS ✦ EST 2000 ✦ ']} velocity={60} className="mq" />
+        <ScrollVelocity texts={['OFFLINE ON PURPOSE ✦ HEVZIO ✦ AFTER HOURS ✦ ', 'NIGHT-SKY DYED ✦ QUIET STARS ✦ EST 2026 ✦ ']} velocity={60} className="mq" />
       </div>
 
       <StoneWord />
