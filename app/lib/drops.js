@@ -10,8 +10,8 @@ export const DROPS = [
     status: 'Out now',
     art: 'moon',
     glow: '201, 184, 255',
-    products: ['after-dark-hoodie'],
-    body: 'Six cloud-wash colorways, one flip phone, and a sky full of stars. A love letter to the nights when the phone goes quiet.',
+    products: ['after-hours-set'],
+    body: 'A zip-up and matching sweats, sold together. One cross, one script, and everything you need for the nights when the phone goes quiet.',
   },
   {
     slug: '3-am',

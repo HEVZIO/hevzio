@@ -120,7 +120,7 @@ export default function Home() {
           </div>
           <div>
             <h2>The sky is open.</h2>
-            <p>Drop 01 is live. Pick your colorway before the night ends.</p>
+            <p>Drop 01 is the After Hours set: the zip-up and the sweats, together.</p>
             <Magnet padding={50} magnetStrength={3}>
               <StarBorder as={Link} to="/shop" color="#c9b8ff" stars={2} sparkle radius={999} className="cta">Shop After Hours</StarBorder>
             </Magnet>

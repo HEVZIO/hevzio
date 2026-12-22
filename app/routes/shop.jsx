@@ -32,7 +32,7 @@ export default function Shop() {
         <div className="wrap">
           <div className="head">
             <h1>The shop</h1>
-            <p className="note">Everything that is out right now. Pick a color, pick a size.</p>
+            <p className="note">Everything that is out right now. Pick your size.</p>
           </div>
           {products.length === 0 ? (
             <p className="note">Nothing in the shop right now. The next drop is on its way.</p>
