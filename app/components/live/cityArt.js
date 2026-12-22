@@ -23,6 +23,12 @@ export function skyAt(m) {
 
 export const PAINT = ['#2b2740', '#3a2430', '#23303f', '#4a4658', '#d8b04a', '#1d1a2b', '#5a2a34'];
 
+/** Older iPhones can't draw rounded boxes, so they get square ones instead of an error. */
+function roundBox(ctx, x, y, w, h, r) {
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+  else ctx.rect(x, y, w, h);
+}
+
 function carGlow(ctx, l, t, dark) {
   const beam = ctx.createLinearGradient(l, 0, l + 95, 0);
   beam.addColorStop(0, `rgba(255,236,190,${0.2 + 0.32 * dark})`);
@@ -48,10 +54,10 @@ export function drawCar(ctx, car, dark, wrecked = false) {
 
   ctx.fillStyle = paint;
   ctx.beginPath();
-  ctx.roundRect(0, -t * 0.62, l, t * 0.5, [4, 5, 3, 3]);
+  roundBox(ctx, 0, -t * 0.62, l, t * 0.5, [4, 5, 3, 3]);
   ctx.fill();
   ctx.beginPath();
-  if (van) ctx.roundRect(1, -t * 1.15, l * 0.86, t * 0.7, [4, 9, 0, 0]);
+  if (van) roundBox(ctx, 1, -t * 1.15, l * 0.86, t * 0.7, [4, 9, 0, 0]);
   else {
     ctx.moveTo(l * 0.14, -t * 0.58);
     ctx.lineTo(l * 0.27, -t);
@@ -61,7 +67,7 @@ export function drawCar(ctx, car, dark, wrecked = false) {
   ctx.fill();
   ctx.fillStyle = wrecked ? 'rgba(4,3,8,.8)' : 'rgba(190,205,240,.42)';
   ctx.beginPath();
-  if (van) ctx.roundRect(l * 0.56, -t * 1.02, l * 0.24, t * 0.36, 2);
+  if (van) roundBox(ctx, l * 0.56, -t * 1.02, l * 0.24, t * 0.36, 2);
   else {
     ctx.moveTo(l * 0.22, -t * 0.62);
     ctx.lineTo(l * 0.31, -t * 0.91);

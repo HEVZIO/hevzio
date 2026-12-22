@@ -260,6 +260,8 @@ function makeScene(ctx, size, clock, onWords) {
     resize: build,
     frame(now) {
       if (!city) return;
+      // Pressing play counts as asking for motion, even on a phone set to reduce it.
+      if (clock.asked) size.still = false;
       if (clock.start) {
         clock.start = false;
         clock.t = 0;
@@ -640,9 +642,15 @@ export function ComingSoon() {
   const [words, setWords] = useState(null);
   const clock = useRef({t: 0, start: true});
   const shown = useRef(false);
+  const backup = useRef(0);
+  const [calm, setCalm] = useState(false);
 
   useEffect(() => {
+    setCalm(matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (!shown.current) setWords(false);
+    // Whatever happens to the scene, the words always arrive.
+    backup.current = setTimeout(() => setWords(true), 16000);
+    return () => clearTimeout(backup.current);
   }, []);
 
   const ref = useStage((ctx, size) =>
@@ -654,8 +662,11 @@ export function ComingSoon() {
   );
 
   const again = () => {
+    clearTimeout(backup.current);
     shown.current = false;
     clock.current.start = true;
+    clock.current.asked = true;
+    setCalm(false);
     setWords(false);
   };
 
@@ -667,7 +678,7 @@ export function ComingSoon() {
         <h1>Coming soon</h1>
         <p>We’re rebuilding the night.</p>
       </div>
-      {words && <button type="button" className="soon-again" onClick={again}>Watch it again</button>}
+      {words && <button type="button" className="soon-again" onClick={again}>{calm ? 'Play the crash' : 'Watch it again'}</button>}
     </main>
   );
 }
