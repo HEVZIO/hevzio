@@ -45,7 +45,7 @@ export function AlarmScene() {
   };
 
   return (
-    <div className="scene alarm" ref={ref} onPointerMove={move}>
+    <div className="scene alarm" ref={ref} onPointerMove={move} onPointerDown={move}>
       <div className="alarm-face" role="img" aria-label={`An alarm clock showing 3:${String(minutes).padStart(2, '0')}`}>
         <Digit n={3} />
         <span className="alarm-colon"><i /><i /></span>
@@ -72,17 +72,23 @@ export function StaticScene() {
     const at = {x: 0.12, y: 0.3};
     const to = {x: 0.12, y: 0.3, held: false};
     let last = -999;
+    let letGo = 0;
     const host = canvas.parentElement;
     const move = (e) => {
       const box = canvas.getBoundingClientRect();
       to.x = (e.clientX - box.left) / box.width;
       to.y = (e.clientY - box.top) / box.height;
       to.held = true;
+      clearTimeout(letGo);
     };
-    const leave = () => (to.held = false);
+    const leave = (e) => {
+      clearTimeout(letGo);
+      letGo = setTimeout(() => (to.held = false), e.pointerType === 'touch' ? 1500 : 0);
+    };
     host.addEventListener('pointermove', move);
     host.addEventListener('pointerdown', move);
     host.addEventListener('pointerleave', leave);
+    host.addEventListener('pointercancel', leave);
     return {
       frame(now) {
         const {w, h, still} = size;
@@ -128,6 +134,8 @@ export function StaticScene() {
         host.removeEventListener('pointermove', move);
         host.removeEventListener('pointerdown', move);
         host.removeEventListener('pointerleave', leave);
+        host.removeEventListener('pointercancel', leave);
+        clearTimeout(letGo);
       },
     };
   });

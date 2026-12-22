@@ -21,6 +21,7 @@ export function HiddenSky() {
     const at = {x: 0.3, y: 0.5};
     const to = {x: 0.3, y: 0.5};
     let held = false;
+    let letGo = 0;
     let raf = 0;
     let visible = false;
 
@@ -39,10 +40,15 @@ export function HiddenSky() {
     const move = (e) => {
       const box = el.getBoundingClientRect();
       held = true;
+      clearTimeout(letGo);
       to.x = (e.clientX - box.left) / box.width;
       to.y = (e.clientY - box.top) / box.height;
     };
-    const leave = () => (held = false);
+    // After a tap the light stays put for a moment, since a finger leaves right away.
+    const leave = (e) => {
+      clearTimeout(letGo);
+      letGo = setTimeout(() => (held = false), e.pointerType === 'touch' ? 1500 : 0);
+    };
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible && !raf) raf = requestAnimationFrame(tick);
@@ -54,6 +60,7 @@ export function HiddenSky() {
     el.addEventListener('pointercancel', leave);
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(letGo);
       io.disconnect();
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerdown', move);

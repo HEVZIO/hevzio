@@ -119,6 +119,19 @@ export function StoneWord({lines = ['AFTER', 'HOURS']}) {
         s.vy += (dy / d) * kick - 4;
       }
     };
+    // Scrolling shakes the stones loose; they settle once the page stops.
+    let lastScroll = window.scrollY;
+    const shake = () => {
+      const by = Math.max(-70, Math.min(70, window.scrollY - lastScroll));
+      lastScroll = window.scrollY;
+      if (size.still) return;
+      for (const s of stones) {
+        const loose = 0.03 + (s.speed - 0.6) * 0.09;
+        s.vy -= by * loose;
+        s.vx += by * loose * 0.5 * Math.cos(s.facing);
+      }
+    };
+    addEventListener('scroll', shake, {passive: true});
     canvas.addEventListener('pointermove', move);
     canvas.addEventListener('pointerdown', burst);
     canvas.addEventListener('pointerleave', leave);
@@ -178,6 +191,7 @@ export function StoneWord({lines = ['AFTER', 'HOURS']}) {
       },
       destroy() {
         alive = false;
+        removeEventListener('scroll', shake);
         canvas.removeEventListener('pointermove', move);
         canvas.removeEventListener('pointerdown', burst);
         canvas.removeEventListener('pointerleave', leave);

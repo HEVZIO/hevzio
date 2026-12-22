@@ -42,9 +42,22 @@ export function BagButton({count = null, onOpen, onCaught}) {
       y = e.clientY;
       if (!raf) raf = requestAnimationFrame(swing);
     };
+    // Scrolling makes it swing too, then it hangs still again.
+    let from = window.scrollY;
+    let rest = 0;
+    const sway = () => {
+      const by = window.scrollY - from;
+      from = window.scrollY;
+      ref.current?.style.setProperty('--swing', `${Math.max(-18, Math.min(18, by * 0.7)).toFixed(1)}deg`);
+      clearTimeout(rest);
+      rest = setTimeout(() => ref.current?.style.setProperty('--swing', '0deg'), 110);
+    };
+    addEventListener('scroll', sway, {passive: true});
     addEventListener('pointermove', move, {passive: true});
     return () => {
       removeEventListener('pointermove', move);
+      removeEventListener('scroll', sway);
+      clearTimeout(rest);
       cancelAnimationFrame(raf);
     };
   }, []);

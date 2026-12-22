@@ -4,6 +4,7 @@ import {CartForm, Money} from '@shopify/hydrogen';
 import ClickSpark from '~/components/rb/ClickSpark.jsx';
 import {BagButton} from '~/components/live/BagButton.jsx';
 import {NightClock} from '~/components/live/NightClock.jsx';
+import {useTouchLife} from '~/components/live/useTouchLife.js';
 
 // Photos bundled with the site, used when a colorway has no image in Shopify yet.
 export const LOCAL_IMAGES = {
@@ -22,6 +23,7 @@ export const useBag = () => useContext(BagContext);
 export function Shell({children}) {
   const root = useRouteLoaderData('root');
   const [open, setOpen] = useState(false);
+  useTouchLife();
   // After "Add to bag" the panel waits for the bag icon to catch its star, then opens.
   const adding = useRef(null);
   const openAfterAdd = () => {
