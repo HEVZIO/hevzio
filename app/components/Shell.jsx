@@ -1,4 +1,4 @@
-import {createContext, Suspense, useContext, useEffect, useState} from 'react';
+import {createContext, Suspense, useContext, useEffect, useRef, useState} from 'react';
 import {Await, Link, useRouteLoaderData} from 'react-router';
 import {CartForm, Money} from '@shopify/hydrogen';
 import ClickSpark from '~/components/rb/ClickSpark.jsx';
@@ -22,6 +22,24 @@ export const useBag = () => useContext(BagContext);
 export function Shell({children}) {
   const root = useRouteLoaderData('root');
   const [open, setOpen] = useState(false);
+  // After "Add to bag" the panel waits for the bag icon to catch its star, then opens.
+  const adding = useRef(null);
+  const openAfterAdd = () => {
+    clearTimeout(adding.current);
+    adding.current = setTimeout(() => {
+      adding.current = null;
+      setOpen(true);
+    }, 3000);
+  };
+  const caught = () => {
+    if (!adding.current) return;
+    clearTimeout(adding.current);
+    adding.current = setTimeout(() => {
+      adding.current = null;
+      setOpen(true);
+    }, 1000);
+  };
+  useEffect(() => () => clearTimeout(adding.current), []);
 
   useEffect(() => {
     if (location.hash === '#bag') setOpen(true);
@@ -31,7 +49,7 @@ export function Shell({children}) {
   }, []);
 
   return (
-    <BagContext.Provider value={{openBag: () => setOpen(true)}}>
+    <BagContext.Provider value={{openBag: openAfterAdd}}>
       <ClickSpark sparkColor={['#c9b8ff', '#ffffff', '#8ea6bf']} shape="star" sparkSize={12} sparkRadius={26} sparkCount={7}>
         <header className="nav">
           <Link to="/" className="logo">HEVZIO</Link>
@@ -43,7 +61,7 @@ export function Shell({children}) {
           <NightClock />
           <Suspense fallback={<BagButton onOpen={() => setOpen(true)} />}>
             <Await resolve={root?.cart}>
-              {(cart) => <BagButton count={cart?.totalQuantity ?? 0} onOpen={() => setOpen(true)} />}
+              {(cart) => <BagButton count={cart?.totalQuantity ?? 0} onOpen={() => setOpen(true)} onCaught={caught} />}
             </Await>
           </Suspense>
         </header>

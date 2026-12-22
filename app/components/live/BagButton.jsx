@@ -7,15 +7,20 @@ let lastCount = null;
  * The night bag. The moon on it fills as the bag does: empty is a new moon, four or more is full.
  * It swings toward the pointer, opens on hover and catches a star when something is added.
  */
-export function BagButton({count = null, onOpen}) {
+export function BagButton({count = null, onOpen, onCaught}) {
   const ref = useRef(null);
   const [caught, setCaught] = useState(0);
   const total = count ?? lastCount ?? 0;
 
   useEffect(() => {
     if (count === null) return;
-    if (lastCount !== null && count > lastCount) setCaught((n) => n + 1);
+    if (lastCount !== null && count > lastCount) {
+      setCaught((n) => n + 1);
+      onCaught?.();
+    }
     lastCount = count;
+    // Only a change in the count matters here, not a new callback.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count]);
 
   useEffect(() => {
