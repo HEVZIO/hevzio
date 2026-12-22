@@ -12,6 +12,8 @@ import {
 import favicon from '~/assets/favicon.svg';
 import resetStyles from '~/styles/reset.css?url';
 import appStyles from '~/styles/app.css?url';
+import soonStyles from '~/styles/coming-soon.css?url';
+import {ComingSoon} from '~/components/live/ComingSoon.jsx';
 
 /**
  * This is important to avoid re-fetching root queries on sub-navigations
@@ -98,10 +100,33 @@ export async function loader(args) {
  * needed to render the page. If it's unavailable, the whole page should 400 or 500 error.
  * @param {Route.LoaderArgs}
  */
-async function loadCriticalData() {
+async function loadCriticalData({context}) {
   // The HEVZIO page draws its own navigation, so no menu queries are needed here.
-  return {};
+  return {comingSoon: await isComingSoon(context.storefront)};
 }
+
+/**
+ * The switch for the "Coming soon" screen is the page called "Coming soon" in
+ * Shopify admin: visible means the whole site shows the screen, hidden means it is open.
+ */
+async function isComingSoon(storefront) {
+  try {
+    const {page} = await storefront.query(COMING_SOON_QUERY, {cache: storefront.CacheShort()});
+    return Boolean(page);
+  } catch (error) {
+    console.error(error);
+    return false;
+  }
+}
+
+const COMING_SOON_QUERY = `#graphql
+  query ComingSoonSwitch($country: CountryCode, $language: LanguageCode)
+  @inContext(country: $country, language: $language) {
+    page(handle: "coming-soon") {
+      id
+    }
+  }
+`;
 
 /**
  * Load data for rendering content below the fold. This data is deferred and will be
@@ -131,6 +156,7 @@ export function Layout({children}) {
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <link rel="stylesheet" href={resetStyles}></link>
         <link rel="stylesheet" href={appStyles}></link>
+        <link rel="stylesheet" href={soonStyles}></link>
         <Meta />
         <Links />
       </head>
@@ -158,7 +184,7 @@ export default function App() {
       consent={data.consent}
     >
       {/* The HEVZIO page draws its own nav, bag drawer and footer. */}
-      <Outlet />
+      {data.comingSoon ? <ComingSoon /> : <Outlet />}
     </Analytics.Provider>
   );
 }
@@ -174,6 +200,9 @@ export function ErrorBoundary() {
   } else if (error instanceof Error) {
     errorMessage = error.message;
   }
+
+  // If the site itself breaks, visitors get the "Coming soon" screen instead of an error.
+  if (errorStatus >= 500) return <ComingSoon />;
 
   return (
     <div className="route-error">
