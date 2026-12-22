@@ -49,6 +49,13 @@ export default async function handleRequest(
     await body.allReady;
   }
 
+  // While the site is closed, tell search engines it is temporary so they keep its pages.
+  if (reactRouterContext.staticHandlerContext?.loaderData?.root?.comingSoon) {
+    responseStatusCode = 503;
+    responseHeaders.set('Retry-After', '86400');
+    responseHeaders.set('Cache-Control', 'no-store');
+  }
+
   responseHeaders.set('Content-Type', 'text/html');
   responseHeaders.set('Content-Security-Policy', header);
 

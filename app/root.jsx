@@ -111,7 +111,7 @@ async function loadCriticalData({context}) {
  */
 async function isComingSoon(storefront) {
   try {
-    const {page} = await storefront.query(COMING_SOON_QUERY, {cache: storefront.CacheShort()});
+    const {page} = await storefront.query(COMING_SOON_QUERY, {cache: storefront.CacheNone()});
     return Boolean(page);
   } catch (error) {
     console.error(error);
@@ -191,6 +191,7 @@ export default function App() {
 
 export function ErrorBoundary() {
   const error = useRouteError();
+  const root = useRouteLoaderData('root');
   let errorMessage = 'Unknown error';
   let errorStatus = 500;
 
@@ -201,8 +202,8 @@ export function ErrorBoundary() {
     errorMessage = error.message;
   }
 
-  // If the site itself breaks, visitors get the "Coming soon" screen instead of an error.
-  if (errorStatus >= 500) return <ComingSoon />;
+  // Closed or broken, visitors get the "Coming soon" screen instead of an error.
+  if (root?.comingSoon || errorStatus >= 500) return <ComingSoon />;
 
   return (
     <div className="route-error">
