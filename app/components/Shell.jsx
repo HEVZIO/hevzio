@@ -2,6 +2,7 @@ import {createContext, Suspense, useContext, useEffect, useState} from 'react';
 import {Await, Link, useRouteLoaderData} from 'react-router';
 import {CartForm, Money} from '@shopify/hydrogen';
 import ClickSpark from '~/components/rb/ClickSpark.jsx';
+import {BagButton} from '~/components/live/BagButton.jsx';
 import {NightClock} from '~/components/live/NightClock.jsx';
 
 // Photos bundled with the site, used when a colorway has no image in Shopify yet.
@@ -40,14 +41,11 @@ export function Shell({children}) {
             <Link to="/shop">Shop</Link>
           </nav>
           <NightClock />
-          <button className="bagbtn" onClick={() => setOpen(true)}>
-            Bag{' '}
-            <Suspense fallback={<span className="pill">0</span>}>
-              <Await resolve={root?.cart}>
-                {(cart) => <span className="pill">{cart?.totalQuantity ?? 0}</span>}
-              </Await>
-            </Suspense>
-          </button>
+          <Suspense fallback={<BagButton onOpen={() => setOpen(true)} />}>
+            <Await resolve={root?.cart}>
+              {(cart) => <BagButton count={cart?.totalQuantity ?? 0} onOpen={() => setOpen(true)} />}
+            </Await>
+          </Suspense>
         </header>
 
         {children}

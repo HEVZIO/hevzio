@@ -1,0 +1,85 @@
+import {Link, useLoaderData} from 'react-router';
+import {Shell} from '~/components/Shell.jsx';
+import {ProductCard} from '~/components/ProductCard.jsx';
+import {PRODUCT_FIELDS} from '~/components/ProductBuy.jsx';
+import {DropArt} from '~/components/DropCard.jsx';
+import {StoneWord} from '~/components/live/StoneWord.jsx';
+import {AlarmScene, StaticScene} from '~/components/live/DropScenes.jsx';
+import {DROPS} from '~/lib/drops.js';
+import siteStyles from '~/styles/site.css?url';
+
+export const links = () => [{rel: 'stylesheet', href: siteStyles}];
+export const meta = ({data}) => [{title: data?.drop ? `${data.drop.name} | HEVZIO` : 'HEVZIO'}];
+
+/**
+ * One drop, e.g. /drops/3-am. Its products come from the handles in app/lib/drops.js.
+ * @param {import('react-router').LoaderFunctionArgs & {context: any}} args
+ */
+export async function loader({params, context}) {
+  const index = DROPS.findIndex((d) => d.slug === params.slug);
+  if (index < 0) throw new Response('Not found', {status: 404});
+  const drop = DROPS[index];
+  const found = await Promise.all(
+    drop.products.map((handle) =>
+      context.storefront
+        .query(DROP_PRODUCT_QUERY, {variables: {handle}, cache: context.storefront.CacheShort()})
+        .then(({product}) => product)
+        .catch((error) => {
+          console.error(error);
+          return null;
+        }),
+    ),
+  );
+  return {drop, products: found.filter(Boolean), next: DROPS[(index + 1) % DROPS.length]};
+}
+
+export default function DropPage() {
+  const {drop, products, next} = useLoaderData();
+  return (
+    <Shell>
+      <article className="drop-page" key={drop.slug} style={{'--glow': drop.glow}}>
+        <header className="wrap drop-head">
+          <Link to="/#chapters" className="back">← All drops</Link>
+          <p className="ch-tag">{drop.tag}</p>
+          <h1>{drop.name}</h1>
+          <p className="drop-body">{drop.body}</p>
+          <span className="ch-status">{drop.status}</span>
+        </header>
+
+        {drop.art === 'moon' && <StoneWord />}
+        {drop.art === 'clock' && <AlarmScene />}
+        {drop.art === 'signal' && <StaticScene />}
+
+        <section className="wrap drop-goods">
+          {products.length > 0 ? (
+            <>
+              <h2>In this drop</h2>
+              <div className="grid">{products.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+            </>
+          ) : (
+            <>
+              <h2>{drop.status === 'Out now' ? 'Find it in the shop.' : 'Still being made.'}</h2>
+              <p className="note">{drop.status === 'Out now' ? '' : 'Nothing to buy here yet. '}<Link to="/shop">See what is out now</Link>.</p>
+            </>
+          )}
+        </section>
+
+        <Link to={`/drops/${next.slug}`} prefetch="intent" className="next-drop" style={{'--glow': next.glow}}>
+          <span className="wrap">
+            <span className="next-label">Next: {next.tag}</span>
+            <strong>{next.name}</strong>
+            <DropArt kind={next.art} />
+          </span>
+        </Link>
+      </article>
+    </Shell>
+  );
+}
+
+const DROP_PRODUCT_QUERY = `#graphql
+  query HevzioDropProduct($handle: String!, $country: CountryCode, $language: LanguageCode)
+  @inContext(country: $country, language: $language) {
+    product(handle: $handle) { ...HevzioProduct }
+  }
+  ${PRODUCT_FIELDS}
+`;

@@ -1,0 +1,145 @@
+import {useEffect, useRef, useState} from 'react';
+import {useStage} from './useStage.js';
+
+const SEGMENTS = {
+  0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg',
+};
+const SHAPES = {
+  a: '12,4 48,4 41,12 19,12', b: '52,8 52,48 48,51 44,46 44,16', c: '52,56 52,96 44,88 44,58 48,53',
+  d: '12,100 48,100 41,92 19,92', e: '8,56 8,96 16,88 16,58 12,53', f: '8,8 8,48 12,51 16,46 16,16', g: '14,52 19,48 41,48 46,52 41,56 19,56',
+};
+
+function Digit({n}) {
+  return (
+    <svg viewBox="0 0 60 104" className="seg" aria-hidden="true">
+      {Object.entries(SHAPES).map(([k, points]) => <polygon key={k} points={points} className={SEGMENTS[n].includes(k) ? 'on' : ''} />)}
+    </svg>
+  );
+}
+
+/** Drop 02. A bedside clock stuck at 3:00, lit from wherever the pointer is. */
+export function AlarmScene() {
+  const ref = useRef(null);
+  const [snoozes, setSnoozes] = useState(0);
+  const [left, setLeft] = useState(null);
+
+  useEffect(() => {
+    const tick = () => {
+      const now = new Date();
+      const three = new Date(now);
+      three.setHours(3, 0, 0, 0);
+      if (three <= now) three.setDate(three.getDate() + 1);
+      const m = Math.ceil((three - now) / 60000);
+      setLeft(now.getHours() === 3 && now.getMinutes() === 0 ? 'It is 3:00 right now.' : `The next 3:00 AM is in ${Math.floor(m / 60)}h ${m % 60}m.`);
+    };
+    tick();
+    const id = setInterval(tick, 5000);
+    return () => clearInterval(id);
+  }, []);
+
+  const minutes = (snoozes * 9) % 60;
+  const move = (e) => {
+    const box = ref.current.getBoundingClientRect();
+    ref.current.style.setProperty('--x', `${((e.clientX - box.left) / box.width) * 100}%`);
+    ref.current.style.setProperty('--y', `${((e.clientY - box.top) / box.height) * 100}%`);
+  };
+
+  return (
+    <div className="scene alarm" ref={ref} onPointerMove={move}>
+      <div className="alarm-face" role="img" aria-label={`An alarm clock showing 3:${String(minutes).padStart(2, '0')}`}>
+        <Digit n={3} />
+        <span className="alarm-colon"><i /><i /></span>
+        <Digit n={Math.floor(minutes / 10)} />
+        <Digit n={minutes % 10} />
+      </div>
+      <button type="button" className="snooze" onClick={() => setSnoozes((n) => n + 1)}>Snooze</button>
+      <p className="scene-note" aria-live="polite">{snoozes ? 'Nine more minutes. You said that last time.' : left ?? '\u00a0'}</p>
+    </div>
+  );
+}
+
+/** Drop 03. TV static that clears around the pointer, and a signal that dies as you get close. */
+export function StaticScene() {
+  const wrap = useRef(null);
+  const bars = useRef(4);
+  const [strength, setStrength] = useState(4);
+
+  const ref = useStage((ctx, size, canvas) => {
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = 220;
+    const g = tile.getContext('2d');
+    const noise = g.createImageData(220, 220);
+    const at = {x: 0.12, y: 0.3};
+    const to = {x: 0.12, y: 0.3, held: false};
+    let last = -999;
+    const host = canvas.parentElement;
+    const move = (e) => {
+      const box = canvas.getBoundingClientRect();
+      to.x = (e.clientX - box.left) / box.width;
+      to.y = (e.clientY - box.top) / box.height;
+      to.held = true;
+    };
+    const leave = () => (to.held = false);
+    host.addEventListener('pointermove', move);
+    host.addEventListener('pointerdown', move);
+    host.addEventListener('pointerleave', leave);
+    return {
+      frame(now) {
+        const {w, h, still} = size;
+        if (!to.held) {
+          to.x = still ? 0.5 : 0.5 + Math.cos(now / 2400) * 0.44;
+          to.y = still ? 0.5 : 0.5 + Math.sin(now / 1700) * 0.2;
+        }
+        at.x += (to.x - at.x) * (still ? 1 : 0.12);
+        at.y += (to.y - at.y) * (still ? 1 : 0.12);
+        if (now - last > 55 && !(still && last > 0)) {
+          last = now;
+          for (let i = 0; i < noise.data.length; i += 4) {
+            const v = Math.random() ** 1.7 * 215;
+            noise.data[i] = v;
+            noise.data[i + 1] = v * 1.02;
+            noise.data[i + 2] = v * 1.08;
+            noise.data[i + 3] = 255;
+          }
+          g.putImageData(noise, 0, 0);
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.clearRect(0, 0, w, h);
+        ctx.imageSmoothingEnabled = false;
+        const step = 440;
+        for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) ctx.drawImage(tile, x, y, step, step);
+        ctx.fillStyle = 'rgba(8,9,14,.42)';
+        for (let y = (now / 40) % 6; y < h; y += 6) ctx.fillRect(0, y, w, 2);
+        const r = Math.max(190, Math.min(w, 1500) * 0.33);
+        const hole = ctx.createRadialGradient(at.x * w, at.y * h, r * 0.35, at.x * w, at.y * h, r);
+        hole.addColorStop(0, 'rgba(0,0,0,1)');
+        hole.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = hole;
+        ctx.fillRect(0, 0, w, h);
+        const away = Math.hypot((at.x - 0.5) * w, (at.y - 0.5) * h) / (Math.min(w, 1100) * 0.4);
+        const next = Math.max(0, Math.min(4, Math.floor(away * 5)));
+        if (next !== bars.current) {
+          bars.current = next;
+          setStrength(next);
+        }
+      },
+      destroy() {
+        host.removeEventListener('pointermove', move);
+        host.removeEventListener('pointerdown', move);
+        host.removeEventListener('pointerleave', leave);
+      },
+    };
+  });
+
+  return (
+    <div className="scene static" ref={wrap}>
+      <div className="static-words" aria-hidden="true">
+        <span className="bars">{[1, 2, 3, 4].map((n) => <i key={n} className={strength >= n ? 'on' : ''} />)}</span>
+        <strong>{strength ? 'Searching…' : 'No signal'}</strong>
+        <span>{strength ? 'Come closer.' : 'Good. Nobody can reach you here.'}</span>
+      </div>
+      <canvas ref={ref} aria-hidden="true" />
+    </div>
+  );
+}

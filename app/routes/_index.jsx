@@ -9,6 +9,8 @@ import Magnet from '~/components/rb/Magnet.jsx';
 import {StoneWord} from '~/components/live/StoneWord.jsx';
 import {HiddenSky} from '~/components/live/HiddenSky.jsx';
 import {NightCity} from '~/components/live/NightCity.jsx';
+import {DropCard} from '~/components/DropCard.jsx';
+import {DROPS} from '~/lib/drops.js';
 import {Shell} from '~/components/Shell.jsx';
 import siteStyles from '~/styles/site.css?url';
 
@@ -39,29 +41,6 @@ const BELIEFS = [
   },
 ];
 
-const CHAPTERS = [
-  {
-    tag: 'Drop 01',
-    name: 'After Hours',
-    status: 'Out now',
-    art: 'moon',
-    body: 'Six cloud-wash colorways, one flip phone, and a sky full of stars. A love letter to the nights when the phone goes quiet.',
-  },
-  {
-    tag: 'Drop 02',
-    name: '3:00 AM',
-    status: 'Coming soon',
-    art: 'clock',
-    body: 'Alarm-clock red on pitch black. For the hour when the whole street is dark and yours is the only window still lit.',
-  },
-  {
-    tag: 'Drop 03',
-    name: 'No Signal',
-    status: 'Coming soon',
-    art: 'signal',
-    body: 'Zero bars, zero notifications. Flip-phone silver and static grey, for the nights nobody can reach you and you like it that way.',
-  },
-];
 
 export default function Home() {
   return (
@@ -127,19 +106,7 @@ export default function Home() {
           <h2>The drops</h2>
           <p className="note">Every HEVZIO collection is a chapter, named after a feeling from the night.</p>
           <div className="chapter-list">
-            {CHAPTERS.map((c) => (
-              <article key={c.tag} className={`chapter ${c.status === 'Out now' ? 'live' : ''}`}>
-                <div className="ch-tag">
-                  {c.tag}
-                  <DropArt kind={c.art} />
-                </div>
-                <div className="ch-main">
-                  <h3>{c.name}</h3>
-                  <p>{c.body}</p>
-                </div>
-                <div className="ch-status">{c.status}</div>
-              </article>
-            ))}
+            {DROPS.map((d) => <DropCard key={d.slug} drop={d} />)}
           </div>
         </div>
       </section>
@@ -162,11 +129,4 @@ export default function Home() {
       </section>
     </Shell>
   );
-}
-
-/** Small moving picture for each drop. */
-function DropArt({kind}) {
-  if (kind === 'clock') return <span className="art art-clock" aria-hidden="true">3<b>:</b>00</span>;
-  if (kind === 'signal') return <span className="art art-signal" aria-hidden="true"><i /><i /><i /><i /></span>;
-  return <span className="art art-moon" aria-hidden="true" />;
 }
