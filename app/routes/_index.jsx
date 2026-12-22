@@ -44,13 +44,22 @@ const CHAPTERS = [
     tag: 'Drop 01',
     name: 'After Hours',
     status: 'Out now',
+    art: 'moon',
     body: 'Six cloud-wash colorways, one flip phone, and a sky full of stars. A love letter to the nights when the phone goes quiet.',
   },
   {
     tag: 'Drop 02',
-    name: 'In the works',
+    name: '3:00 AM',
     status: 'Coming soon',
-    body: 'We are sketching it right now, probably at an hour we should be asleep. Keep an eye on the sky.',
+    art: 'clock',
+    body: 'Alarm-clock red on pitch black. For the hour when the whole street is dark and yours is the only window still lit.',
+  },
+  {
+    tag: 'Drop 03',
+    name: 'No Signal',
+    status: 'Coming soon',
+    art: 'signal',
+    body: 'Zero bars, zero notifications. Flip-phone silver and static grey, for the nights nobody can reach you and you like it that way.',
   },
 ];
 
@@ -120,7 +129,10 @@ export default function Home() {
           <div className="chapter-list">
             {CHAPTERS.map((c) => (
               <article key={c.tag} className={`chapter ${c.status === 'Out now' ? 'live' : ''}`}>
-                <div className="ch-tag">{c.tag}</div>
+                <div className="ch-tag">
+                  {c.tag}
+                  <DropArt kind={c.art} />
+                </div>
                 <div className="ch-main">
                   <h3>{c.name}</h3>
                   <p>{c.body}</p>
@@ -150,4 +162,11 @@ export default function Home() {
       </section>
     </Shell>
   );
+}
+
+/** Small moving picture for each drop. */
+function DropArt({kind}) {
+  if (kind === 'clock') return <span className="art art-clock" aria-hidden="true">3<b>:</b>00</span>;
+  if (kind === 'signal') return <span className="art art-signal" aria-hidden="true"><i /><i /><i /><i /></span>;
+  return <span className="art art-moon" aria-hidden="true" />;
 }

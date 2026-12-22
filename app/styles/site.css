@@ -163,7 +163,7 @@ img { border-radius: 0; }
 .chapters { padding: clamp(70px, 10vw, 120px) 0; }
 .chapters .note { margin: 10px 0 36px; }
 .chapter-list { display: grid; gap: 16px; }
-.chapter { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 26px 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
+.chapter { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 26px 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
 .chapter.live { border-color: rgba(201, 184, 255, 0.5); box-shadow: 0 0 40px -18px rgba(201, 184, 255, 0.6); }
 .ch-tag { font-family: Unbounded, sans-serif; font-weight: 800; color: var(--lav); }
 .ch-main h3 { font-size: clamp(22px, 3vw, 32px); }
@@ -249,3 +249,18 @@ img { border-radius: 0; }
 .night-row button:hover { border-color: var(--lav); }
 .night-live { display: inline-flex; align-items: center; gap: 9px; }
 .night-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--lav); box-shadow: 0 0 12px 2px rgba(201, 184, 255, 0.8); }
+
+/* drop pictures */
+.art { display: flex; height: 40px; margin-top: 12px; }
+.art-moon { width: 34px; height: 34px; border-radius: 50%; box-shadow: inset -9px -3px 0 0 #f4efff; transform: rotate(-20deg); filter: drop-shadow(0 0 8px rgba(201, 184, 255, 0.7)); transition: box-shadow 0.6s; }
+.chapter:hover .art-moon { box-shadow: inset -34px -3px 0 0 #f4efff; }
+.art-clock { align-items: center; font: 700 34px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: -0.06em; color: #ff3b47; text-shadow: 0 0 14px rgba(255, 40, 60, 0.75); }
+.art-clock b { animation: colon 1s steps(1) infinite; }
+@keyframes colon { 50% { opacity: 0.15; } }
+.art-signal { align-items: flex-end; gap: 5px; }
+.art-signal i { width: 8px; border-radius: 2px; background: #c3ccd8; animation: dropout 5s infinite; }
+.art-signal i:nth-child(1) { height: 10px; animation-delay: 0.75s; }
+.art-signal i:nth-child(2) { height: 18px; animation-delay: 0.5s; }
+.art-signal i:nth-child(3) { height: 27px; animation-delay: 0.25s; }
+.art-signal i:nth-child(4) { height: 36px; }
+@keyframes dropout { 0%, 30% { opacity: 1; } 36%, 84% { opacity: 0.14; } 90%, 100% { opacity: 1; } }
