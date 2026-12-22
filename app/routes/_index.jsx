@@ -6,6 +6,9 @@ import StarBorder from '~/components/rb/StarBorder.jsx';
 import CircularText from '~/components/rb/CircularText.jsx';
 import DecryptedText from '~/components/rb/DecryptedText.jsx';
 import Magnet from '~/components/rb/Magnet.jsx';
+import {StoneWord} from '~/components/live/StoneWord.jsx';
+import {HiddenSky} from '~/components/live/HiddenSky.jsx';
+import {NightCity} from '~/components/live/NightCity.jsx';
 import {Shell} from '~/components/Shell.jsx';
 import siteStyles from '~/styles/site.css?url';
 
@@ -77,6 +80,8 @@ export default function Home() {
         <ScrollVelocity texts={['OFFLINE ON PURPOSE ✦ HEVZIO ✦ AFTER HOURS ✦ ', 'NIGHT-SKY DYED ✦ QUIET STARS ✦ EST 2000 ✦ ']} velocity={60} className="mq" />
       </div>
 
+      <StoneWord />
+
       <section className="story" id="story">
         <div className="wrap story-grid">
           <div>
@@ -90,6 +95,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <HiddenSky />
 
       <section className="beliefs">
         <div className="wrap">
@@ -124,6 +131,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <NightCity />
 
       <section className="enter">
         <div className="wrap enter-in">

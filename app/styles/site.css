@@ -18,7 +18,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .links a:hover { color: var(--ink); }
 .bagbtn { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(201, 184, 255, 0.08); font-weight: 600; }
 .pill { min-width: 24px; height: 24px; border-radius: 12px; background: var(--lav); color: #120e22; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
-@media (max-width: 640px) { .links { display: none; } .bagbtn { margin-left: auto; } }
+@media (max-width: 640px) { .links { display: none; } .nclock { margin-left: auto; } }
 
 /* hero */
 .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 110px 0 60px; overflow: hidden; }
@@ -213,3 +213,39 @@ img { border-radius: 0; }
 }
 /* Show the whole photo (front and back mockups are wide) instead of cropping it */
 .card .tilted-card__img, .pdp-media .tilted-card__img { object-fit: contain; }
+
+/* ---------- live visuals ---------- */
+.live-hint { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; text-align: center; color: var(--dim); font-size: 14px; pointer-events: none; }
+
+.nclock { display: inline-flex; align-items: center; min-width: 98px; min-height: 24px; color: var(--dim); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: pre; }
+.nclock i { width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--slate); opacity: 0.6; }
+.nclock b { font-weight: inherit; }
+.nclock b.off { opacity: 0.25; }
+.nclock.after { color: var(--ink); }
+.nclock.after i { background: var(--lav); opacity: 1; box-shadow: 0 0 12px 2px rgba(201, 184, 255, 0.8); }
+@media (max-width: 380px) { .nclock { display: none; } .bagbtn { margin-left: auto; } }
+
+.stones { position: relative; background: radial-gradient(ellipse at 50% 45%, #171326, var(--bg) 70%); }
+.stones-canvas { display: block; width: 100%; height: clamp(300px, 40vw, 520px); touch-action: pan-y; cursor: crosshair; }
+
+.hidden-sky { --x: 50%; --y: 50%; --r: clamp(130px, 21vw, 290px); position: relative; min-height: min(78vh, 720px); overflow: hidden; display: grid; place-items: center; background: #050409; border-block: 1px solid var(--line); touch-action: pan-y; }
+.hs-beam { position: absolute; inset: 0; background: radial-gradient(circle var(--r) at var(--x) var(--y), rgba(140, 120, 205, 0.36), rgba(80, 66, 130, 0.14) 60%, transparent); }
+.hs-print { position: absolute; inset: 0; display: grid; place-items: center; -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 35%, rgba(0, 0, 0, 0.045)); mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 35%, rgba(0, 0, 0, 0.045)); }
+.hs-stars { position: absolute; inset: 0; }
+.hs-stars i { position: absolute; color: var(--lav); font-style: normal; line-height: 1; }
+.hs-print h2 { position: relative; padding: 0 16px; text-align: center; font-size: clamp(34px, 8vw, 116px); line-height: 1; font-weight: 900; color: #fff; }
+.hidden-sky.lit .hs-print { -webkit-mask-image: none; mask-image: none; }
+
+.night { position: relative; height: min(88vh, 760px); min-height: 520px; overflow: hidden; border-block: 1px solid var(--line); background: #0a0916; }
+.night-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.night-drag { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; }
+.night-drag:active { cursor: grabbing; }
+.night-drag:focus-visible { outline-offset: -4px; }
+.night-copy { position: absolute; inset: 30% 0 auto; padding: 0 16px; text-align: center; pointer-events: none; text-shadow: 0 2px 24px rgba(5, 4, 12, 0.7); }
+.night-time { font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(46px, 11vw, 140px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.night-copy p { margin: 16px 0 14px; font-size: clamp(17px, 2.2vw, 24px); font-weight: 600; }
+.night-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; min-height: 44px; font-size: 14px; color: #d9d0f2; }
+.night-row button { pointer-events: auto; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(239, 234, 255, 0.4); background: rgba(9, 8, 15, 0.6); font-weight: 600; }
+.night-row button:hover { border-color: var(--lav); }
+.night-live { display: inline-flex; align-items: center; gap: 9px; }
+.night-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--lav); box-shadow: 0 0 12px 2px rgba(201, 184, 255, 0.8); }

@@ -2,6 +2,7 @@ import {createContext, Suspense, useContext, useEffect, useState} from 'react';
 import {Await, Link, useRouteLoaderData} from 'react-router';
 import {CartForm, Money} from '@shopify/hydrogen';
 import ClickSpark from '~/components/rb/ClickSpark.jsx';
+import {NightClock} from '~/components/live/NightClock.jsx';
 
 // Photos bundled with the site, used when a colorway has no image in Shopify yet.
 export const LOCAL_IMAGES = {
@@ -38,6 +39,7 @@ export function Shell({children}) {
             <Link to="/#chapters">Drops</Link>
             <Link to="/shop">Shop</Link>
           </nav>
+          <NightClock />
           <button className="bagbtn" onClick={() => setOpen(true)}>
             Bag{' '}
             <Suspense fallback={<span className="pill">0</span>}>
