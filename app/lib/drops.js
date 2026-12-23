@@ -7,7 +7,7 @@ export const DROPS = [
     slug: 'after-hours',
     tag: 'Drop 01',
     name: 'After Hours',
-    status: 'Out now',
+    status: 'Coming soon',
     art: 'moon',
     glow: '201, 184, 255',
     products: ['after-hours-set'],

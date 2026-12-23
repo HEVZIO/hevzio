@@ -3,7 +3,6 @@ import {Shell} from '~/components/Shell.jsx';
 import {ProductCard} from '~/components/ProductCard.jsx';
 import {PRODUCT_FIELDS} from '~/components/ProductBuy.jsx';
 import {DropArt} from '~/components/DropCard.jsx';
-import {StoneWord} from '~/components/live/StoneWord.jsx';
 import {AlarmScene, StaticScene} from '~/components/live/DropScenes.jsx';
 import {DROPS} from '~/lib/drops.js';
 import siteStyles from '~/styles/site.css?url';
@@ -46,7 +45,6 @@ export default function DropPage() {
           <span className="ch-status">{drop.status}</span>
         </header>
 
-        {drop.art === 'moon' && <StoneWord />}
         {drop.art === 'clock' && <AlarmScene />}
         {drop.art === 'signal' && <StaticScene />}
 
