@@ -4,6 +4,8 @@ import {Money} from '@shopify/hydrogen';
 import TiltedCard from '~/components/rb/TiltedCard.jsx';
 import ScrollVelocity from '~/components/rb/ScrollVelocity.jsx';
 import {Shell} from '~/components/Shell.jsx';
+import {CopyButton, FaqList} from '~/components/site/ui.jsx';
+import {FAQ, longDate} from '~/lib/siteInfo.js';
 import {BuyControls, PRODUCT_FIELDS, useProductSelection} from '~/components/ProductBuy.jsx';
 import siteStyles from '~/styles/site.css?url';
 
@@ -52,14 +54,21 @@ export default function ProductPage() {
             </div>
             <div className="pdp-info">
               <h1>{product.title}</h1>
-              <p className="pdp-price"><Money data={sel.price} /></p>
+              <p className="pdp-price"><Money as="span" data={sel.price} /></p>
               {sel.color && <p className="note">{sel.color}</p>}
               <div className="pdp-buy">
                 <BuyControls product={product} sel={sel} />
               </div>
+              <div className="pdp-tools">
+                <CopyButton text={() => `${location.origin}/products/${product.handle}`} label="Copy link" done="Link copied" />
+                <Link className="pill" to="/contact">Ask about this</Link>
+              </div>
               {product.descriptionHtml && (
                 <div className="pdp-desc" dangerouslySetInnerHTML={{__html: product.descriptionHtml}} />
               )}
+              <h2 className="pdp-faq">Good to know</h2>
+              <FaqList items={FAQ.filter((f) => f.product)} />
+              {product.updatedAt && <p className="updated">Details updated <time dateTime={product.updatedAt}>{longDate(product.updatedAt)}</time></p>}
             </div>
           </div>
         </div>

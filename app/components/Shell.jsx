@@ -1,9 +1,13 @@
-import {createContext, Suspense, useContext, useEffect, useRef, useState} from 'react';
-import {Await, Link, useRouteLoaderData} from 'react-router';
+import {createContext, Suspense, useCallback, useContext, useEffect, useRef, useState} from 'react';
+import {Await, Link, useFetcher, useLocation, useRouteLoaderData} from 'react-router';
 import {CartForm, Money} from '@shopify/hydrogen';
 import ClickSpark from '~/components/rb/ClickSpark.jsx';
 import {BagButton} from '~/components/live/BagButton.jsx';
 import {NightClock} from '~/components/live/NightClock.jsx';
+import {CookieBanner, openCookieSettings} from '~/components/site/CookieBanner.jsx';
+import {Icon} from '~/components/site/Icons.jsx';
+import {SearchPanel} from '~/components/site/Search.jsx';
+import {BackToTop, ConfirmModal, ProgressBars, ThemeToggle, ToastProvider, useToast} from '~/components/site/ui.jsx';
 import {useTouchLife} from '~/components/live/useTouchLife.js';
 
 // Photos bundled with the site, used when a colorway has no image in Shopify yet.
@@ -16,16 +20,33 @@ export const LOCAL_IMAGES = {
   'Forest Sage': '/img/forest_sage.jpg',
 };
 
-const BagContext = createContext({openBag: () => {}});
+const BagContext = createContext({openBag: () => {}, stopBag: () => {}});
 export const useBag = () => useContext(BagContext);
 
-/** Shared frame for every page: nav, click sparks, bag drawer and footer. */
+const PAGES = [['/#story', 'Story'], ['/#chapters', 'Drops'], ['/shop', 'Shop'], ['/faq', 'Questions']];
+
+/** Shared frame for every page: nav, search, click sparks, bag drawer, cookie choice and footer. */
 export function Shell({children}) {
   const root = useRouteLoaderData('root');
   const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const [down, setDown] = useState(false);
+  const {pathname, hash} = useLocation();
+  useEffect(() => setMenu(false), [pathname, hash]);
+  useEffect(() => {
+    const on = () => setDown(scrollY > 40);
+    on();
+    addEventListener('scroll', on, {passive: true});
+    return () => removeEventListener('scroll', on);
+  }, []);
   useTouchLife();
   // After "Add to bag" the panel waits for the bag icon to catch its star, then opens.
   const adding = useRef(null);
+  const stopBag = useCallback(() => {
+    clearTimeout(adding.current);
+    adding.current = null;
+  }, []);
   const openAfterAdd = () => {
     clearTimeout(adding.current);
     adding.current = setTimeout(() => {
@@ -45,51 +66,113 @@ export function Shell({children}) {
 
   useEffect(() => {
     if (location.hash === '#bag') setOpen(true);
-    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e) => {
+      // A window on top of the bag closes first.
+      if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+      setOpen(false);
+      setMenu(false);
+    };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, []);
 
   return (
-    <BagContext.Provider value={{openBag: openAfterAdd}}>
+    <ToastProvider>
+    <BagContext.Provider value={{openBag: openAfterAdd, stopBag}}>
       <ClickSpark sparkColor={['#fff4dc', '#ffffff', '#ffc98a']} shape="streak" sparkSize={9} sparkRadius={34} sparkCount={11}>
-        <header className="nav">
+        <a className="skip" href="#main">Skip to content</a>
+        <ProgressBars />
+        <header className={`nav ${down ? 'down' : ''}`}>
           <Link to="/" className="logo">HEVZIO</Link>
-          <nav className="links">
-            <Link to="/#story">Story</Link>
-            <Link to="/#chapters">Drops</Link>
-            <Link to="/shop">Shop</Link>
+          <nav className="links" aria-label="Main">
+            {PAGES.map(([to, name]) => <Link key={to} to={to}>{name}</Link>)}
+            <Link to="/contact" className="contact-btn">Contact</Link>
           </nav>
           <NightClock />
+          <button type="button" className="icon-btn" onClick={() => setSearching(true)} aria-label="Search"><Icon name="search" /></button>
+          <ThemeToggle />
           <Suspense fallback={<BagButton onOpen={() => setOpen(true)} />}>
             <Await resolve={root?.cart}>
               {(cart) => <BagButton count={cart?.totalQuantity ?? 0} onOpen={() => setOpen(true)} onCaught={caught} />}
             </Await>
           </Suspense>
+          <button type="button" className="icon-btn menu-btn" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-controls="menu" aria-label={menu ? 'Close menu' : 'Open menu'}><Icon name={menu ? 'close' : 'menu'} /></button>
         </header>
+        <nav id="menu" className={`menu ${menu ? 'show' : ''}`} aria-label="Menu" inert={menu ? undefined : ''}>
+          {PAGES.map(([to, name]) => <Link key={to} to={to} onClick={() => setMenu(false)}>{name}</Link>)}
+          <Link to="/contact" onClick={() => setMenu(false)}>Contact</Link>
+          <ThemeToggle withLabel />
+        </nav>
+        <SearchPanel open={searching} onClose={() => setSearching(false)} />
 
-        {children}
+        <main id="main" tabIndex={-1}>{children}</main>
 
         <footer className="foot">
           <div className="wrap fgrid">
             <Link to="/" className="logo">HEVZIO</Link>
-            <nav><Link to="/#story">Story</Link><Link to="/#chapters">Drops</Link><Link to="/shop">Shop</Link></nav>
+            <nav aria-label="Footer">
+              {PAGES.map(([to, name]) => <Link key={to} to={to}>{name}</Link>)}
+              <Link to="/contact">Contact</Link>
+              <Link to="/policies/privacy-policy">Privacy</Link>
+              <button type="button" onClick={openCookieSettings}>Cookies</button>
+            </nav>
             <p>© {new Date().getFullYear()} HEVZIO. Offline on purpose.</p>
           </div>
         </footer>
 
         <div className={`scrim ${open ? 'show' : ''}`} onClick={() => setOpen(false)} />
-        <aside className={`drawer ${open ? 'show' : ''}`} aria-hidden={!open} aria-label="Your bag">
+        <aside className={`drawer ${open ? 'show' : ''}`} aria-hidden={!open} inert={open ? undefined : ''} aria-label="Your bag">
           <div className="dhead">
             <h2>Your bag</h2>
             <button className="x" onClick={() => setOpen(false)} aria-label="Close bag">×</button>
           </div>
-          <Suspense fallback={<p className="empty">Loading your bag…</p>}>
+          <Suspense fallback={<div className="bones pad" role="status" aria-label="Loading your bag"><i /><i /></div>}>
             <Await resolve={root?.cart}>{(cart) => <Bag cart={cart} />}</Await>
           </Suspense>
         </aside>
+        <BackToTop />
+        <CookieBanner />
       </ClickSpark>
     </BagContext.Provider>
+    </ToastProvider>
+  );
+}
+
+/** Fewer or more of one item. Going below one asks first, since that removes it. */
+function Quantity({line}) {
+  const fetcher = useFetcher();
+  const toast = useToast();
+  const [asking, setAsking] = useState(false);
+  const told = useRef(null);
+  const busy = fetcher.state !== 'idle';
+  const title = line.merchandise.product.title;
+  useEffect(() => {
+    if (busy || !fetcher.data || told.current === fetcher.data) return;
+    told.current = fetcher.data;
+    if (fetcher.data.errors?.length) toast('Your bag didn’t change. Try that again in a moment.', 'error');
+  }, [busy, fetcher.data, toast]);
+  const change = (action, inputs) =>
+    fetcher.submit({[CartForm.INPUT_NAME]: JSON.stringify({action, inputs})}, {method: 'post', action: '/cart'});
+  const setTo = (quantity) => change(CartForm.ACTIONS.LinesUpdate, {lines: [{id: line.id, quantity}]});
+  const remove = () => {
+    setAsking(false);
+    change(CartForm.ACTIONS.LinesRemove, {lineIds: [line.id]});
+  };
+  return (
+    <div className="q" aria-busy={busy}>
+      <button type="button" disabled={busy} aria-label={line.quantity > 1 ? 'One less' : `Remove ${title}`} onClick={() => (line.quantity > 1 ? setTo(line.quantity - 1) : setAsking(true))}>−</button>
+      <span>{busy ? <span className="spin" aria-label="Updating" /> : line.quantity}</span>
+      <button type="button" disabled={busy} aria-label="One more" onClick={() => setTo(line.quantity + 1)}>+</button>
+      <button type="button" className="textbtn" disabled={busy} onClick={() => setAsking(true)}>Remove</button>
+      <ConfirmModal
+        open={asking}
+        title="Take this out of your bag?"
+        body={`${title} will be removed. You can add it again from the shop.`}
+        yes="Remove it"
+        onYes={remove}
+        onNo={() => setAsking(false)}
+      />
+    </div>
   );
 }
 
@@ -114,7 +197,7 @@ function Bag({cart}) {
             .join(' · ');
           return (
             <li key={line.id}>
-              <img src={m.image?.url ?? LOCAL_IMAGES[color] ?? ''} alt="" />
+              {m.image?.url || LOCAL_IMAGES[color] ? <img src={m.image?.url ?? LOCAL_IMAGES[color]} alt="" /> : <span className="found-gap" />}
               <div>
                 <b>{m.product.title}</b>
                 <span>
@@ -122,15 +205,7 @@ function Bag({cart}) {
                   {' · '}
                   <Money data={m.price} />
                 </span>
-                <div className="q">
-                  <CartForm route="/cart" action={line.quantity > 1 ? CartForm.ACTIONS.LinesUpdate : CartForm.ACTIONS.LinesRemove} inputs={line.quantity > 1 ? {lines: [{id: line.id, quantity: line.quantity - 1}]} : {lineIds: [line.id]}}>
-                    <button type="submit" aria-label="Remove one">−</button>
-                  </CartForm>
-                  <span>{line.quantity}</span>
-                  <CartForm route="/cart" action={CartForm.ACTIONS.LinesUpdate} inputs={{lines: [{id: line.id, quantity: line.quantity + 1}]}}>
-                    <button type="submit" aria-label="Add one">+</button>
-                  </CartForm>
-                </div>
+                <Quantity line={line} />
               </div>
             </li>
           );

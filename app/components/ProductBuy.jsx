@@ -1,6 +1,7 @@
-import {useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {CartForm} from '@shopify/hydrogen';
 import {LOCAL_IMAGES, useBag} from '~/components/Shell.jsx';
+import {useToast} from '~/components/site/ui.jsx';
 
 export const SWATCHES = {
   'Midnight Navy': '#2c3a66',
@@ -43,9 +44,30 @@ export function useProductSelection(product) {
   return {variants, colorOpt, otherOpts, color, setColor, picks, setPicks, chosen, image, price, missing};
 }
 
+/** Shows a spinner while adding, then says whether it worked. */
+function AddButton({fetcher, title}) {
+  const {openBag, stopBag} = useBag();
+  const toast = useToast();
+  const busy = fetcher.state !== 'idle';
+  const told = useRef(fetcher.data);
+  useEffect(() => {
+    if (busy || !fetcher.data || told.current === fetcher.data) return;
+    told.current = fetcher.data;
+    if (fetcher.data.errors?.length) {
+      stopBag();
+      toast('That didn’t go in your bag. Check your connection and try again.', 'error');
+    } else toast(`${title} is in your bag`);
+  }, [busy, fetcher.data, stopBag, toast, title]);
+  return (
+    <button type="submit" className="add" disabled={busy} aria-busy={busy} onClick={openBag}>
+      {busy && <span className="spin" aria-hidden="true" />}
+      {busy ? 'Adding…' : 'Add to bag'}
+    </button>
+  );
+}
+
 /** Swatches, size buttons and the add-to-bag button. */
 export function BuyControls({product, sel}) {
-  const {openBag} = useBag();
   const {variants, colorOpt, otherOpts, color, setColor, picks, setPicks, chosen, missing} = sel;
 
   return (
@@ -74,11 +96,7 @@ export function BuyControls({product, sel}) {
 
       {chosen && chosen.availableForSale ? (
         <CartForm route="/cart" action={CartForm.ACTIONS.LinesAdd} inputs={{lines: [{merchandiseId: chosen.id, quantity: 1}]}}>
-          {(fetcher) => (
-            <button type="submit" className="add" disabled={fetcher.state !== 'idle'} onClick={openBag}>
-              {fetcher.state !== 'idle' ? 'Adding…' : 'Add to bag'}
-            </button>
-          )}
+          {(fetcher) => <AddButton fetcher={fetcher} title={product.title} />}
         </CartForm>
       ) : (
         <button className="add" disabled>
@@ -94,6 +112,7 @@ export const PRODUCT_FIELDS = `#graphql
     id
     title
     handle
+    updatedAt
     descriptionHtml
     featuredImage { url altText }
     images(first: 10) { nodes { url altText } }

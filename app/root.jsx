@@ -13,6 +13,8 @@ import favicon from '~/assets/favicon.svg';
 import resetStyles from '~/styles/reset.css?url';
 import appStyles from '~/styles/app.css?url';
 import soonStyles from '~/styles/coming-soon.css?url';
+import siteStyles from '~/styles/site.css?url';
+import {NotHere} from '~/components/site/NotHere.jsx';
 import {ComingSoon} from '~/components/live/ComingSoon.jsx';
 
 /**
@@ -135,7 +137,7 @@ const COMING_SOON_QUERY = `#graphql
  * @param {Route.LoaderArgs}
  */
 function loadDeferredData({context}) {
-  const {storefront, customerAccount, cart} = context;
+  const {customerAccount, cart} = context;
 
   return {
     cart: cart.get(),
@@ -150,8 +152,10 @@ export function Layout({children}) {
   const nonce = useNonce();
 
   return (
-    <html lang="en" style={{colorScheme: 'dark'}}>
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Runs before anything is drawn, so a saved light mode never flashes dark first. */}
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{__html: "try{if(localStorage.getItem('hevzio-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}"}} />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <link rel="stylesheet" href={resetStyles}></link>
@@ -192,29 +196,20 @@ export default function App() {
 export function ErrorBoundary() {
   const error = useRouteError();
   const root = useRouteLoaderData('root');
-  let errorMessage = 'Unknown error';
   let errorStatus = 500;
 
   if (isRouteErrorResponse(error)) {
-    errorMessage = error?.data?.message ?? error.data;
     errorStatus = error.status;
-  } else if (error instanceof Error) {
-    errorMessage = error.message;
   }
 
   // Closed or broken, visitors get the "Coming soon" screen instead of an error.
   if (root?.comingSoon || errorStatus >= 500) return <ComingSoon />;
 
   return (
-    <div className="route-error">
-      <h1>Oops</h1>
-      <h2>{errorStatus}</h2>
-      {errorMessage && (
-        <fieldset>
-          <pre>{errorMessage}</pre>
-        </fieldset>
-      )}
-    </div>
+    <>
+      <link rel="stylesheet" href={siteStyles} />
+      <NotHere status={errorStatus} />
+    </>
   );
 }
 
