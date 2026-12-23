@@ -156,12 +156,17 @@ export function ComingSoon() {
   }, []);
 
   const ref = useCity(
-    (city, size, canvas) =>
-      makeScene(city, size, canvas, clock.current, () => {
+    (city, size, canvas) => {
+      // The scene is running, so it decides when the words come. A slow phone gets plenty of extra time.
+      clearTimeout(backup.current);
+      if (!shown.current) backup.current = setTimeout(() => setWords(true), 90000);
+      return makeScene(city, size, canvas, clock.current, () => {
         if (shown.current) return;
         shown.current = true;
+        clearTimeout(backup.current);
         setWords(true);
-      }),
+      });
+    },
     {soon: true},
   );
 
