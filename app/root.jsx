@@ -1,6 +1,7 @@
 import {Analytics, getShopAnalytics, useNonce} from '@shopify/hydrogen';
 import {
   Outlet,
+  useLocation,
   useRouteError,
   isRouteErrorResponse,
   Links,
@@ -176,6 +177,8 @@ export function Layout({children}) {
 export default function App() {
   /** @type {RootLoader} */
   const data = useRouteLoaderData('root');
+  // The privacy policy stays readable while the site is closed, since joining the line asks for an email.
+  const policy = useLocation().pathname.startsWith('/policies/');
 
   if (!data) {
     return <Outlet />;
@@ -188,7 +191,7 @@ export default function App() {
       consent={data.consent}
     >
       {/* The HEVZIO page draws its own nav, bag drawer and footer. */}
-      {data.comingSoon ? <ComingSoon /> : <Outlet />}
+      {data.comingSoon && !policy ? <ComingSoon /> : <Outlet />}
     </Analytics.Provider>
   );
 }

@@ -3,6 +3,7 @@ import {IMPACT_Y, near, project} from './cityGL.js';
 import {lightAt} from './cityLife.js';
 import {seeded} from './cityArt.js';
 import fires from './fires.json';
+import {DropLock} from './DropLock.jsx';
 import {useCity} from './useCity.js';
 
 // The scene, in seconds: a calm city, a light in the sky, the hit, then the words over what is left.
@@ -38,6 +39,7 @@ function makeScene(city, size, canvas, clock, onWords) {
   });
   const embers = Array.from({length: 90}, () => ({x: rand(), p: rand(), v: between(0.03, 0.08), d: between(-0.05, 0.05), s: between(0.0012, 0.0034), k: between(0.4, 1)}));
   const calm = lightAt(215);
+  let flared = -99;
 
   return (now, dt) => {
     // Pressing play counts as asking for motion, even on a phone set to reduce it.
@@ -47,12 +49,18 @@ function makeScene(city, size, canvas, clock, onWords) {
       clock.t = 0;
     }
     clock.t += dt;
+    // The right password makes the whole ruin flare up.
+    if (clock.flare) {
+      clock.flare = false;
+      flared = clock.t;
+    }
+    const surge = size.still ? 0 : Math.exp(-(clock.t - flared) * 1.5);
     const t = size.still ? 40 : clock.t;
     if (t >= WORDS) onWords();
     const since = t - HIT;
     const px = canvas.width / size.w;
 
-    const shake = size.still ? 0 : since < 0 ? smooth(HIT - 1.3, HIT, t) * 0.0011 : 0.017 * Math.exp(-since * 1.7);
+    const shake = size.still ? 0 : since < 0 ? smooth(HIT - 1.3, HIT, t) * 0.0011 : 0.017 * Math.exp(-since * 1.7) + surge * 0.0035;
     city.frame(0.49, [Math.sin(t * 61) * shake, Math.cos(t * 47) * shake * 1.4]);
 
     // The rock comes in from far behind the towers.
@@ -72,7 +80,7 @@ function makeScene(city, size, canvas, clock, onWords) {
       ...calm, uT: t, uMinute: 215, uDrift: size.drift, uGrain: size.still ? 0 : t,
       uMoon: [size.w * 0.14 * px, size.h * 0.86 * px, clamp(size.w / 34, 20, 38) * px, 1 - smooth(0.2, 2.5, since) * 0.9],
       uImp: [imp.u, imp.v], uRock: [rx, ry, 5.4 * rock.m * full, 0], uDir: [(bx - rx) / len, (by - ry) / len],
-      uSince: since >= 0 ? since : -1, uWords: smooth(WORDS - 1.6, WORDS + 0.6, t), uFalling: falling, uHeat: since > 0 ? Math.exp(-since * 0.62) : 0,
+      uSince: since >= 0 ? since : -1, uWords: smooth(WORDS - 1.6, WORDS + 0.6, t), uFalling: falling, uHeat: since > 0 ? Math.max(Math.exp(-since * 0.62), surge * 0.75) : 0,
     });
     if (since < 0) return;
 
@@ -138,7 +146,7 @@ function makeScene(city, size, canvas, clock, onWords) {
   };
 }
 
-/** What visitors see while the site is closed: the city, the meteor, and "Coming soon" over what is left. */
+/** What visitors see while the site is closed: the city, the meteor, and the locked drop over what is left. */
 export function ComingSoon() {
   // null until the browser takes over, so the words still appear if the scene can't run.
   const [words, setWords] = useState(null);
@@ -185,8 +193,7 @@ export function ComingSoon() {
       <canvas ref={ref} className="soon-canvas" aria-hidden="true" />
       <p className="soon-logo">HEVZIO</p>
       <div className={`soon-copy ${words === null ? '' : words ? 'go' : 'wait'}`}>
-        <h1>Coming soon</h1>
-        <p>We’re rebuilding the night.</p>
+        <DropLock onUnlock={() => { clock.current.flare = true; }} />
       </div>
       {words && <button type="button" className="soon-again" onClick={again}>{calm ? 'Play the crash' : 'Watch it again'}</button>}
     </main>
