@@ -17,7 +17,7 @@ function Digit({n}) {
   );
 }
 
-/** Drop 02. A bedside clock stuck at 3:00, lit from wherever the pointer is. */
+/** Drop 02. A bedside clock stuck at 3:00, in a dark room the pointer lights up. */
 export function AlarmScene() {
   const ref = useRef(null);
   const [snoozes, setSnoozes] = useState(0);
@@ -46,34 +46,41 @@ export function AlarmScene() {
 
   return (
     <div className="scene alarm" ref={ref} onPointerMove={move} onPointerDown={move}>
-      <div className="alarm-face" role="img" aria-label={`An alarm clock showing 3:${String(minutes).padStart(2, '0')}`}>
+      <div className="prop prop-clock">
+        <img src="/img/scene/clock.webp" alt="" />
+        <div className="alarm-face" role="img" aria-label={`An alarm clock showing 3:${String(minutes).padStart(2, '0')}`}>
         <Digit n={3} />
         <span className="alarm-colon"><i /><i /></span>
         <Digit n={Math.floor(minutes / 10)} />
         <Digit n={minutes % 10} />
+        </div>
       </div>
+      <div className="alarm-torch" aria-hidden="true" />
       <button type="button" className="snooze" onClick={() => setSnoozes((n) => n + 1)}>Snooze</button>
       <p className="scene-note" aria-live="polite">{snoozes ? 'Nine more minutes. You said that last time.' : left ?? '\u00a0'}</p>
     </div>
   );
 }
 
-/** Drop 03. TV static that clears around the pointer, and a signal that dies as you get close. */
+/** Drop 03. An old TV full of static that clears around the pointer, and a signal that dies as you get close. */
 export function StaticScene() {
   const wrap = useRef(null);
   const bars = useRef(4);
   const [strength, setStrength] = useState(4);
 
   const ref = useStage((ctx, size, canvas) => {
+    // One field of snow at the TV's own resolution; the glass stretches it.
     const tile = document.createElement('canvas');
-    tile.width = tile.height = 220;
+    tile.width = 400;
+    tile.height = 280;
     const g = tile.getContext('2d');
-    const noise = g.createImageData(220, 220);
+    const noise = g.createImageData(400, 280);
+    const wander = (t) => Math.sin(t * 0.9) * 0.6 + Math.sin(t * 2.3) * 0.4;
     const at = {x: 0.12, y: 0.3};
     const to = {x: 0.12, y: 0.3, held: false};
     let last = -999;
     let letGo = 0;
-    const host = canvas.parentElement;
+    const host = canvas.closest('.scene');
     const move = (e) => {
       const box = canvas.getBoundingClientRect();
       to.x = (e.clientX - box.left) / box.width;
@@ -98,32 +105,42 @@ export function StaticScene() {
         }
         at.x += (to.x - at.x) * (still ? 1 : 0.12);
         at.y += (to.y - at.y) * (still ? 1 : 0.12);
-        if (now - last > 55 && !(still && last > 0)) {
+        if (now - last > 40 && !(still && last > 0)) {
           last = now;
-          for (let i = 0; i < noise.data.length; i += 4) {
-            const v = Math.random() ** 1.7 * 215;
-            noise.data[i] = v;
-            noise.data[i + 1] = v * 1.02;
-            noise.data[i + 2] = v * 1.08;
-            noise.data[i + 3] = 255;
+          const d = noise.data;
+          const roll = ((now / 5200) % 1.3) * 280;
+          for (let y = 0; y < 280; y++) {
+            // A bright band climbs the picture, some lines tear, and each line blurs sideways like a real tube.
+            const band = Math.exp(-(((y - 280 + roll) / 26) ** 2)) * 0.45;
+            const line = 0.72 + Math.random() * 0.2 + band + (Math.random() < 0.012 ? 0.6 : 0);
+            let v = 0;
+            for (let x = 0; x < 400; x++) {
+              v = v * 0.42 + Math.random() ** 2.1 * 0.95;
+              const k = Math.min(255, v * line * 205);
+              const i = (y * 400 + x) * 4;
+              d[i] = k * 0.92;
+              d[i + 1] = k * 0.97;
+              d[i + 2] = Math.min(255, k * 1.12 + 6);
+              d[i + 3] = 255;
+            }
           }
           g.putImageData(noise, 0, 0);
         }
+        const t = still ? 0 : now / 1000;
         ctx.globalCompositeOperation = 'source-over';
         ctx.clearRect(0, 0, w, h);
-        ctx.imageSmoothingEnabled = false;
-        const step = 440;
-        for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) ctx.drawImage(tile, x, y, step, step);
-        ctx.fillStyle = 'rgba(8,9,14,.42)';
-        for (let y = (now / 40) % 6; y < h; y += 6) ctx.fillRect(0, y, w, 2);
-        const r = Math.max(190, Math.min(w, 1500) * 0.33);
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(tile, wander(t) * 1.5 - 3, 0, w + 6, h);
+        ctx.fillStyle = 'rgba(3,4,9,.30)';
+        for (let y = 0; y < h; y += 3) ctx.fillRect(0, y, w, 1.2);
+        const r = w * 0.4;
         const hole = ctx.createRadialGradient(at.x * w, at.y * h, r * 0.35, at.x * w, at.y * h, r);
         hole.addColorStop(0, 'rgba(0,0,0,1)');
         hole.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.globalCompositeOperation = 'destination-out';
         ctx.fillStyle = hole;
         ctx.fillRect(0, 0, w, h);
-        const away = Math.hypot((at.x - 0.5) * w, (at.y - 0.5) * h) / (Math.min(w, 1100) * 0.4);
+        const away = Math.hypot((at.x - 0.5) * w, (at.y - 0.5) * h) / (w * 0.62);
         const next = Math.max(0, Math.min(4, Math.floor(away * 5)));
         if (next !== bars.current) {
           bars.current = next;
@@ -142,12 +159,18 @@ export function StaticScene() {
 
   return (
     <div className="scene static" ref={wrap}>
-      <div className="static-words" aria-hidden="true">
-        <span className="bars">{[1, 2, 3, 4].map((n) => <i key={n} className={strength >= n ? 'on' : ''} />)}</span>
-        <strong>{strength ? 'Searching…' : 'No signal'}</strong>
-        <span>{strength ? 'Come closer.' : 'Good. Nobody can reach you here.'}</span>
+      <div className="prop prop-tv">
+        <img src="/img/scene/tv.webp" alt="" />
+        <div className="tv-screen">
+          <div className="static-words" aria-hidden="true">
+            <span className="bars">{[1, 2, 3, 4].map((n) => <i key={n} className={strength >= n ? 'on' : ''} />)}</span>
+            <strong>{strength ? 'Searching…' : 'No signal'}</strong>
+            <span>{strength ? 'Come closer.' : 'Good. Nobody can reach you here.'}</span>
+          </div>
+          <canvas ref={ref} aria-hidden="true" />
+          <div className="tv-glass" aria-hidden="true" />
+        </div>
       </div>
-      <canvas ref={ref} aria-hidden="true" />
     </div>
   );
 }

@@ -1,48 +1,73 @@
 import {useStage} from './useStage.js';
 
-const TINTS = [
-  [255, 255, 255],
-  [201, 184, 255],
-  [168, 200, 235],
-];
 const LEVELS = 6;
+const CUTS = 8;
 
-/** Pre-draws one faceted stone per tint and brightness so frames stay cheap. */
-function cutStones(size) {
-  const px = Math.ceil(size * 2);
-  return TINTS.map((tint) =>
-    Array.from({length: LEVELS}, (_, level) => {
-      const c = document.createElement('canvas');
-      c.width = c.height = px;
-      const g = c.getContext('2d');
-      const r = px / 2;
-      const base = 0.22 + (level / (LEVELS - 1)) * 0.78;
-      const shade = (k) => `rgb(${tint.map((v) => Math.min(255, Math.round(v * k))).join(',')})`;
-      g.translate(r, r);
-      g.fillStyle = shade(base * 0.6);
-      g.beginPath();
-      g.arc(0, 0, r * 0.97, 0, Math.PI * 2);
-      g.fill();
-      for (let i = 0; i < 8; i++) {
-        const a = (i / 8) * Math.PI * 2;
-        const b = ((i + 1) / 8) * Math.PI * 2;
-        g.fillStyle = shade(base * [0.78, 1, 0.62, 0.9, 0.7, 1.05, 0.58, 0.84][i]);
+/**
+ * Path-traced crystals in metal cups: 8 cuts across, one row per tint.
+ * Each is shrunk once per brightness, with the shadow it throws, so frames stay cheap.
+ */
+function cutStones(sheet, size, dpr) {
+  const px = Math.max(8, Math.round(size * dpr));
+  const pad = Math.round(px * 0.35);
+  const from = sheet.width / CUTS;
+  return [0, 1, 2].map((tint) =>
+    Array.from({length: CUTS}, (_, cut) =>
+      Array.from({length: LEVELS}, (__, level) => {
+        const c = document.createElement('canvas');
+        c.width = c.height = px + pad * 2;
+        const g = c.getContext('2d');
+        const k = level / (LEVELS - 1);
+        g.imageSmoothingQuality = 'high';
+        g.shadowColor = 'rgba(0,0,0,.8)';
+        g.shadowBlur = px * 0.18;
+        g.shadowOffsetY = px * 0.12;
+        const draw = () => g.drawImage(sheet, cut * from, tint * from, from, from, pad, pad, px, px);
+        draw();
+        g.shadowColor = 'transparent';
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = `rgba(5,4,12,${Math.max(0, 0.78 - k * 1.15)})`;
         g.beginPath();
-        g.moveTo(0, 0);
-        g.lineTo(Math.cos(a) * r * 0.96, Math.sin(a) * r * 0.96);
-        g.lineTo(Math.cos(b) * r * 0.96, Math.sin(b) * r * 0.96);
+        g.arc(px / 2 + pad, px / 2 + pad, px / 2, 0, 6.3);
         g.fill();
-      }
-      g.fillStyle = shade(base * 1.15);
-      g.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const a = ((i + 0.5) / 8) * Math.PI * 2;
-        g.lineTo(Math.cos(a) * r * 0.48, Math.sin(a) * r * 0.48);
-      }
-      g.fill();
-      return c;
-    }),
+        if (k > 0.66) {
+          g.globalCompositeOperation = 'lighter';
+          g.globalAlpha = (k - 0.66) * 2;
+          draw();
+        }
+        c.pad = pad / dpr;
+        return c;
+      }),
+    ),
   );
+}
+
+/** The flare a camera sees when a stone throws the light straight back. */
+function flareImage() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.translate(64, 64);
+  g.globalCompositeOperation = 'lighter';
+  const glow = (sx, sy, r, a) => {
+    g.save();
+    g.scale(sx, sy);
+    const f = g.createRadialGradient(0, 0, 0, 0, 0, r);
+    f.addColorStop(0, `rgba(255,255,255,${a})`);
+    f.addColorStop(0.25, `rgba(214,222,255,${a * 0.32})`);
+    f.addColorStop(1, 'rgba(170,180,255,0)');
+    g.fillStyle = f;
+    g.fillRect(-r, -r, r * 2, r * 2);
+    g.restore();
+  };
+  glow(1, 1, 26, 0.8);
+  for (const [a, l] of [[0.5, 1], [2.07, 0.75], [1.2, 0.4], [2.8, 0.35]]) {
+    g.save();
+    g.rotate(a);
+    glow(l, 0.022, 62, 0.95);
+    g.restore();
+  }
+  return c;
 }
 
 /** Words set in rhinestones. They scatter from the pointer, then click back into place. */
@@ -50,6 +75,8 @@ export function StoneWord({lines = ['AFTER', 'HOURS']}) {
   const ref = useStage((ctx, size, canvas) => {
     let stones = [];
     let sprites = null;
+    let sheet = null;
+    const flare = flareImage();
     let gap = 8;
     const pointer = {x: -999, y: -999, on: false};
     const light = {x: 0, y: 0};
@@ -57,10 +84,10 @@ export function StoneWord({lines = ['AFTER', 'HOURS']}) {
 
     const build = () => {
       const {w, h} = size;
-      if (!w || !alive) return;
+      if (!w || !alive || !sheet) return;
       const rows = w < 720 ? lines : [lines.join(' ')];
-      gap = Math.max(5, Math.min(9.5, w / 118));
-      sprites = cutStones(gap);
+      gap = Math.max(6, Math.min(13, w / 92));
+      sprites = cutStones(sheet, gap, Math.min(window.devicePixelRatio || 1, 2));
       const off = document.createElement('canvas');
       off.width = Math.round(w);
       off.height = Math.round(h);
@@ -88,6 +115,7 @@ export function StoneWord({lines = ['AFTER', 'HOURS']}) {
             y: size.still ? y : y - Math.random() * h * 0.8,
             vx: 0, vy: 0,
             tint: roll < 0.78 ? 0 : roll < 0.93 ? 1 : 2,
+            cut: Math.floor(Math.random() * CUTS),
             facing: Math.random() * Math.PI * 2,
             spin: Math.random() * Math.PI * 2,
             speed: 0.6 + Math.random() * 1.8,
@@ -136,7 +164,13 @@ export function StoneWord({lines = ['AFTER', 'HOURS']}) {
     canvas.addEventListener('pointerdown', burst);
     canvas.addEventListener('pointerleave', leave);
     canvas.addEventListener('pointercancel', leave);
-    document.fonts?.load('900 100px Unbounded', lines.join('')).then(build, () => {});
+    const picture = new Image();
+    picture.onload = () => {
+      sheet = picture;
+      build();
+      document.fonts?.load('900 100px Unbounded', lines.join('')).then(build, () => {});
+    };
+    picture.src = '/img/scene/gems.webp';
 
     return {
       resize: build,
@@ -172,22 +206,21 @@ export function StoneWord({lines = ['AFTER', 'HOURS']}) {
           const near = Math.max(0, 1 - Math.hypot(lx, ly) / (w * 0.32));
           const facing = 0.5 + 0.5 * Math.cos(Math.atan2(ly, lx) - s.facing);
           const twinkle = still ? 0.5 : 0.5 + 0.5 * Math.sin(t * s.speed + s.spin);
-          const glow = 0.12 + twinkle * 0.3 + near * (0.25 + facing * 0.65);
+          const glow = 0.26 + twinkle * 0.3 + near * (0.25 + facing * 0.65);
           const level = Math.min(LEVELS - 1, Math.floor(glow * LEVELS));
-          ctx.drawImage(sprites[s.tint][level], s.x - gap / 2, s.y - gap / 2, gap, gap);
+          // As the light moves, different facets catch it.
+          const cut = still ? s.cut : (s.cut + Math.floor((Math.atan2(ly, lx) + 7 + s.spin) * 2.2 + t * s.speed * 0.16)) % CUTS;
+          const stone = sprites[s.tint][cut][level];
+          const pad = stone.pad;
+          ctx.drawImage(stone, s.x - gap / 2 - pad, s.y - gap / 2 - pad, gap + pad * 2, gap + pad * 2);
           if (glow > 1.12 && facing > 0.93) flares.push(s);
         }
-        ctx.strokeStyle = 'rgba(255,255,255,.85)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        for (const s of flares.slice(0, 40)) {
-          const r = gap * 1.5;
-          ctx.moveTo(s.x - r, s.y);
-          ctx.lineTo(s.x + r, s.y);
-          ctx.moveTo(s.x, s.y - r);
-          ctx.lineTo(s.x, s.y + r);
+        ctx.globalCompositeOperation = 'lighter';
+        for (const s of flares.slice(0, 46)) {
+          const r = gap * (2.1 + 1.5 * Math.sin(t * s.speed * 2 + s.spin));
+          if (r > 0) ctx.drawImage(flare, s.x - r, s.y - r, r * 2, r * 2);
         }
-        ctx.stroke();
+        ctx.globalCompositeOperation = 'source-over';
       },
       destroy() {
         alive = false;

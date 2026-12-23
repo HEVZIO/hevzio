@@ -52,7 +52,7 @@ export function Shell({children}) {
 
   return (
     <BagContext.Provider value={{openBag: openAfterAdd}}>
-      <ClickSpark sparkColor={['#c9b8ff', '#ffffff', '#8ea6bf']} shape="star" sparkSize={12} sparkRadius={26} sparkCount={7}>
+      <ClickSpark sparkColor={['#fff4dc', '#ffffff', '#ffc98a']} shape="streak" sparkSize={9} sparkRadius={34} sparkCount={11}>
         <header className="nav">
           <Link to="/" className="logo">HEVZIO</Link>
           <nav className="links">

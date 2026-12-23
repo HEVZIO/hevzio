@@ -5,7 +5,7 @@ let lastCount = null;
 
 /**
  * The night bag. The moon on it fills as the bag does: empty is a new moon, four or more is full.
- * It swings toward the pointer, opens on hover and catches a star when something is added.
+ * It swings toward the pointer, opens on hover and catches a light when something is added.
  */
 export function BagButton({count = null, onOpen, onCaught}) {
   const ref = useRef(null);
@@ -73,11 +73,11 @@ export function BagButton({count = null, onOpen, onCaught}) {
             <circle className="bag-shade" cx="24" cy="33" r="8.4" fill="#000" style={{transform: `translateX(${phase * -17}px)`}} />
           </mask>
         </defs>
-        <path className="bag-star" d="M24 0q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7Z" />
+        <ellipse className="bag-star" cx="24" cy="7" rx="1.6" ry="6.5" />
         <path className="bag-handle" d="M16 19v-4a8 8 0 0 1 16 0v4" />
         <path className="bag-body" d="M9 19h30l3 25a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4Z" />
         <circle className="bag-ring" cx="24" cy="33" r="8" />
-        <rect className="bag-fill" width="48" height="52" mask="url(#bag-moon)" />
+        <image className="bag-fill" href="/img/scene/moon.webp" x="16" y="25" width="16" height="16" mask="url(#bag-moon)" />
         <path className="bag-flap" d="M9 19h30l-2.5 5h-25Z" />
       </svg>
       {total > 0 && <span className="bag-count">{total}</span>}

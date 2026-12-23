@@ -1,11 +1,11 @@
 import {Link} from 'react-router';
-import Galaxy from '~/components/rb/Galaxy.jsx';
 import ShinyText from '~/components/rb/ShinyText.jsx';
 import ScrollVelocity from '~/components/rb/ScrollVelocity.jsx';
 import StarBorder from '~/components/rb/StarBorder.jsx';
 import CircularText from '~/components/rb/CircularText.jsx';
 import DecryptedText from '~/components/rb/DecryptedText.jsx';
 import Magnet from '~/components/rb/Magnet.jsx';
+import {NightSky} from '~/components/live/NightSky.jsx';
 import {StoneWord} from '~/components/live/StoneWord.jsx';
 import {HiddenSky} from '~/components/live/HiddenSky.jsx';
 import {NightCity} from '~/components/live/NightCity.jsx';
@@ -47,7 +47,7 @@ export default function Home() {
     <Shell>
       <section className="hero hero-full" id="top">
         <div className="sky" aria-hidden="true">
-          <Galaxy hueShift={250} saturation={0.35} density={1.2} glowIntensity={0.35} twinkleIntensity={0.5} starSpeed={0.3} rotationSpeed={0.04} mouseRepulsion repulsionStrength={1.5} />
+          <NightSky />
         </div>
         <div className="hero-center">
           <p className="kicker"><ShinyText text="Est. 2026 · Offline on purpose" color="#a49dbd" shineColor="#ffffff" speed={3} /></p>

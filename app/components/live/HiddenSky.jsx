@@ -1,14 +1,6 @@
 import {useEffect, useRef} from 'react';
 
-// Fixed positions so the server and the browser draw the same sky.
-const STARS = Array.from({length: 90}, (_, i) => {
-  const a = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
-  const b = Math.abs(Math.sin(i * 78.233) * 12543.123) % 1;
-  const c = Math.abs(Math.sin(i * 39.425) * 9631.77) % 1;
-  return {left: `${(a * 100).toFixed(2)}%`, top: `${(b * 100).toFixed(2)}%`, fontSize: `${(6 + c * 18).toFixed(1)}px`};
-});
-
-/** A dark patch of sky. The visitor's pointer is the light that shows what is printed there. */
+/** A dark patch of real sky. The visitor's pointer is the light that shows what is printed there. */
 export function HiddenSky() {
   const ref = useRef(null);
 
@@ -73,9 +65,7 @@ export function HiddenSky() {
     <section className="hidden-sky" ref={ref}>
       <div className="hs-beam" aria-hidden="true" />
       <div className="hs-print">
-        <div className="hs-stars" aria-hidden="true">
-          {STARS.map((style, i) => <i key={i} style={style}>✦</i>)}
-        </div>
+        <img className="hs-stars" src="/img/scene/stars.webp" alt="" loading="lazy" />
         <h2>The world sleeps.<br />We don’t.</h2>
       </div>
       <p className="live-hint" aria-hidden="true">Move the light</p>
