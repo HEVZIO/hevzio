@@ -1,6 +1,7 @@
 /**
  * Every drop on the site. The home page cards and the /drops/<slug> pages both read this list.
- * `products` holds Shopify product handles; they show on the drop's page once the drop is out.
+ * `products` holds Shopify product handles. They stay out of the shop, the search and the drop's page, with no way
+ * to buy them on this site, until the drop's status is 'Out now'. Changing that one word opens the drop everywhere.
  */
 export const DROPS = [
   {
@@ -34,3 +35,10 @@ export const DROPS = [
     body: 'Zero bars, zero notifications. Flip-phone silver and static grey, for the nights nobody can reach you and you like it that way.',
   },
 ];
+
+export const isOut = (drop) => drop.status === 'Out now';
+const HELD = new Set(DROPS.filter((d) => !isOut(d)).flatMap((d) => d.products));
+/** True for clothes that belong to a drop that isn't out yet. */
+export const isHeld = (handle) => HELD.has(handle);
+/** The newest drop people can buy, if there is one. */
+export const OPEN_DROP = DROPS.findLast(isOut);

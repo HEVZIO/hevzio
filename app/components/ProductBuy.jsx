@@ -1,6 +1,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {CartForm} from '@shopify/hydrogen';
 import {LOCAL_IMAGES, useBag} from '~/components/Shell.jsx';
+import {isHeld} from '~/lib/drops.js';
 import {useToast} from '~/components/site/ui.jsx';
 
 export const SWATCHES = {
@@ -69,6 +70,7 @@ function AddButton({fetcher, title}) {
 /** Swatches, size buttons and the add-to-bag button. */
 export function BuyControls({product, sel}) {
   const {variants, colorOpt, otherOpts, color, setColor, picks, setPicks, chosen, missing} = sel;
+  if (isHeld(product.handle)) return <button type="button" className="add" disabled>Coming soon</button>;
 
   return (
     <>

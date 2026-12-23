@@ -1,7 +1,7 @@
 import {Form, useLoaderData, useNavigation} from 'react-router';
 import {Shell} from '~/components/Shell.jsx';
 import {SearchResults} from '~/components/site/Search.jsx';
-import {DROPS} from '~/lib/drops.js';
+import {DROPS, isHeld} from '~/lib/drops.js';
 import {FAQ} from '~/lib/siteInfo.js';
 import siteStyles from '~/styles/site.css?url';
 
@@ -26,7 +26,7 @@ export async function loader({request, context}) {
   const plain = q.replace(/[^\p{L}\p{N}\s-]/gu, ' ').trim();
   try {
     const result = plain ? await context.storefront.query(SEARCH_QUERY, {variables: {q: plain}, cache: context.storefront.CacheShort()}) : null;
-    return {q, places, products: result?.search?.nodes?.filter((n) => n.id) ?? []};
+    return {q, places, products: result?.search?.nodes?.filter((n) => n.id && !isHeld(n.handle)) ?? []};
   } catch (error) {
     console.error(error);
     return {q, places, products: [], failed: true};

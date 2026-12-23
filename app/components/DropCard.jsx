@@ -1,4 +1,5 @@
 import {Link} from 'react-router';
+import {isOut} from '~/lib/drops.js';
 
 /** Small moving picture for each drop. */
 export function DropArt({kind}) {
@@ -18,7 +19,7 @@ export function DropCard({drop}) {
     <Link
       to={`/drops/${drop.slug}`}
       prefetch="intent"
-      className={`chapter ${drop.status === 'Out now' ? 'live' : ''}`}
+      className={`chapter ${isOut(drop) ? 'live' : ''}`}
       style={{'--glow': drop.glow}}
       onPointerMove={follow}
     >

@@ -3,6 +3,7 @@ import ScrollVelocity from '~/components/rb/ScrollVelocity.jsx';
 import {Shell} from '~/components/Shell.jsx';
 import {ProductCard} from '~/components/ProductCard.jsx';
 import {PRODUCT_FIELDS} from '~/components/ProductBuy.jsx';
+import {isHeld} from '~/lib/drops.js';
 import siteStyles from '~/styles/site.css?url';
 
 export const links = () => [{rel: 'stylesheet', href: siteStyles}];
@@ -17,7 +18,7 @@ export async function loader({context}) {
     const {products} = await context.storefront.query(PRODUCTS_QUERY, {
       cache: context.storefront.CacheShort(),
     });
-    return {products: products?.nodes ?? []};
+    return {products: (products?.nodes ?? []).filter((p) => !isHeld(p.handle))};
   } catch (error) {
     console.error(error);
     return {products: []};
@@ -32,7 +33,7 @@ export default function Shop() {
         <div className="wrap">
           <div className="head">
             <h1>The shop</h1>
-            <p className="note">Everything that is out right now. Pick your size.</p>
+            {products.length > 0 && <p className="note">Everything that is out right now. Pick your size.</p>}
           </div>
           {products.length === 0 ? (
             <p className="note">Nothing in the shop right now. The next drop is on its way.</p>

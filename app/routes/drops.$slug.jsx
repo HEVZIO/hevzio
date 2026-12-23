@@ -4,7 +4,7 @@ import {ProductCard} from '~/components/ProductCard.jsx';
 import {PRODUCT_FIELDS} from '~/components/ProductBuy.jsx';
 import {DropArt} from '~/components/DropCard.jsx';
 import {AlarmScene, StaticScene} from '~/components/live/DropScenes.jsx';
-import {DROPS} from '~/lib/drops.js';
+import {DROPS, OPEN_DROP, isOut} from '~/lib/drops.js';
 import siteStyles from '~/styles/site.css?url';
 
 export const links = () => [{rel: 'stylesheet', href: siteStyles}];
@@ -19,7 +19,7 @@ export async function loader({params, context}) {
   if (index < 0) throw new Response('Not found', {status: 404});
   const drop = DROPS[index];
   const found = await Promise.all(
-    drop.products.map((handle) =>
+    (isOut(drop) ? drop.products : []).map((handle) =>
       context.storefront
         .query(DROP_PRODUCT_QUERY, {variables: {handle}, cache: context.storefront.CacheShort()})
         .then(({product}) => product)
@@ -56,8 +56,8 @@ export default function DropPage() {
             </>
           ) : (
             <>
-              <h2>{drop.status === 'Out now' ? 'Find it in the shop.' : 'Still being made.'}</h2>
-              <p className="note">{drop.status === 'Out now' ? '' : 'Nothing to buy here yet. '}<Link to="/shop">See what is out now</Link>.</p>
+              <h2>{isOut(drop) ? 'Find it in the shop.' : 'Not out yet.'}</h2>
+              <p className="note">{!isOut(drop) && 'Nothing to buy here yet. '}{OPEN_DROP && <><Link to="/shop">See what is out now</Link>.</>}</p>
             </>
           )}
         </section>

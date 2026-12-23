@@ -10,7 +10,7 @@ import {StoneWord} from '~/components/live/StoneWord.jsx';
 import {HiddenSky} from '~/components/live/HiddenSky.jsx';
 import {NightCity} from '~/components/live/NightCity.jsx';
 import {DropCard} from '~/components/DropCard.jsx';
-import {DROPS} from '~/lib/drops.js';
+import {DROPS, OPEN_DROP} from '~/lib/drops.js';
 import {Shell} from '~/components/Shell.jsx';
 import siteStyles from '~/styles/site.css?url';
 
@@ -119,10 +119,10 @@ export default function Home() {
             <CircularText text="AFTER ✦ HOURS ✦ DROP ✦ 01 ✦ " size={170} fontSize={14} spinDuration={20} onHover="speedUp" color="#efeaff" />
           </div>
           <div>
-            <h2>The sky is open.</h2>
-            <p>Drop 01 is the After Hours set: the zip-up and the sweats, together.</p>
+            <h2>{OPEN_DROP ? 'The sky is open.' : 'The sky opens soon.'}</h2>
+            <p>Drop 01 is the After Hours set: the zip-up and the sweats, together.{!OPEN_DROP && ' It isn’t out yet.'}</p>
             <Magnet padding={50} magnetStrength={3}>
-              <StarBorder as={Link} to="/shop" color="#c9b8ff" stars={2} sparkle radius={999} className="cta">Shop After Hours</StarBorder>
+              <StarBorder as={Link} to={OPEN_DROP ? '/shop' : '/drops/after-hours'} color="#c9b8ff" stars={2} sparkle radius={999} className="cta">{OPEN_DROP ? 'Shop After Hours' : 'See the drop'}</StarBorder>
             </Magnet>
           </div>
         </div>
