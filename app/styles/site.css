@@ -487,6 +487,8 @@ input[type='search']::-webkit-search-cancel-button { display: none; }
 .toast.error { background: #ffdad6; color: #410e0b; }
 .toast button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: inherit; }
 .toast button .ico { width: 16px; height: 16px; }
+/* While the bag is open, messages move to the top so they never cover Checkout. */
+body:has(.drawer.show) .toasts { top: 84px; bottom: auto; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(16px); } }
 .confirm { width: min(430px, calc(100% - 32px)); padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); }
 .confirm h2 { font-size: 23px; }
