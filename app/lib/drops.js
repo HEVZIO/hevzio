@@ -12,7 +12,7 @@ export const DROPS = [
     art: 'moon',
     glow: '201, 184, 255',
     products: ['after-hours-set'],
-    body: 'A zip-up and matching sweats, sold together. One cross, one script, and everything you need for the nights when the phone goes quiet.',
+    body: 'Zip-up and sweats, sold as a set. After Hours script and a white cross on the chest, script down one leg.',
   },
   {
     slug: '3-am',
@@ -22,7 +22,7 @@ export const DROPS = [
     art: 'clock',
     glow: '255, 59, 71',
     products: [],
-    body: 'Alarm-clock red on pitch black. For the hour when the whole street is dark and yours is the only window still lit.',
+    body: 'Black with alarm-clock red. I’m still working on this one.',
   },
   {
     slug: 'no-signal',
@@ -32,7 +32,7 @@ export const DROPS = [
     art: 'signal',
     glow: '195, 204, 216',
     products: [],
-    body: 'Zero bars, zero notifications. Flip-phone silver and static grey, for the nights nobody can reach you and you like it that way.',
+    body: 'Silver and grey, like an old flip phone. Still drawing it.',
   },
 ];
 

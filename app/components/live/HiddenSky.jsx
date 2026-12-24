@@ -66,7 +66,7 @@ export function HiddenSky() {
       <div className="hs-beam" aria-hidden="true" />
       <div className="hs-print">
         <img className="hs-stars" src="/img/scene/stars.webp" alt="" loading="lazy" />
-        <h2>The world sleeps.<br />We don’t.</h2>
+        <h2>Go to sleep.<br />Or don’t.</h2>
       </div>
       <p className="live-hint" aria-hidden="true">Move the light</p>
     </section>

@@ -4,7 +4,7 @@ import CircularText from '~/components/rb/CircularText.jsx';
 import Magnet from '~/components/rb/Magnet.jsx';
 import {Backdrop} from '~/components/live/Backdrop.jsx';
 import {HiddenSky} from '~/components/live/HiddenSky.jsx';
-import {NightCity} from '~/components/live/NightCity.jsx';
+import {BreakTheStar} from '~/components/fault/BreakTheStar.jsx';
 import {DropCard} from '~/components/DropCard.jsx';
 import {DROPS, OPEN_DROP} from '~/lib/drops.js';
 import {Shell} from '~/components/Shell.jsx';
@@ -13,30 +13,29 @@ import siteStyles from '~/styles/site.css?url';
 export const links = () => [{rel: 'stylesheet', href: siteStyles}];
 
 export const meta = () => [
-  {title: 'Starfault | Offline on purpose'},
+  {title: 'Starfault | Streetwear'},
   {
     name: 'description',
     content:
-      'Starfault is a streetwear label for the hours after midnight. Cloud-wash dyes, quiet star prints and pieces made for the night.',
+      'Starfault is a new streetwear label. First up is Drop 01, After Hours: a zip-up and sweats sold as a set.',
   },
 ];
 
-// Brand copy for the home page. Edit the words here; the layout follows.
-const BELIEFS = [
+// Brand copy for the home page. Edit the words here; the layout follows. Keep it to things that are true.
+const HOW = [
   {
-    title: 'The night is the main character',
-    body: 'Every color we dye starts with the sky at 3 AM: navy that turns purple at the edges, black that is never quite black, clouds that drift through the fabric.',
+    title: 'Small drops',
+    body: 'A few pieces at a time with one idea behind them. I’d rather finish one thing than put up twenty.',
   },
   {
-    title: 'Quiet beats loud',
-    body: 'Our stars are printed faint on purpose. You notice them under a streetlight, in the back of a car, when someone leans in close. Not from across the room.',
+    title: 'One big graphic',
+    body: 'Then the rest stays plain. The zip-up has the script and the cross. The sweats have script down one leg, and that’s it.',
   },
   {
-    title: 'Made to be lived in',
-    body: 'Boxy, heavy, a little oversized. Pieces you fall asleep in on the couch, wear to the gas station at midnight, and keep for years.',
+    title: 'You get me',
+    body: 'Question about a size, or something wrong with your order? Send a message. It comes to my email, not a call center.',
   },
 ];
-
 
 export default function Home() {
   return (
@@ -50,7 +49,7 @@ export default function Home() {
             <span className="fm-star" aria-hidden="true" />
           </h1>
           <div className="front-row">
-            <p className="lede">A clothing label for the hours after midnight. For late drives, empty parking lots and the people who come alive when everyone else is asleep.</p>
+            <p className="lede">Streetwear I design myself and put out in small drops. The first one is a zip-up and sweats called After Hours.</p>
             <div className="ctas">
               <Magnet padding={50} magnetStrength={4}>
                 <Link to="/shop" className="cta">Enter the shop</Link>
@@ -62,20 +61,20 @@ export default function Home() {
       </section>
 
       <div className="marquee" aria-hidden="true">
-        <ScrollVelocity texts={['OFFLINE ON PURPOSE ★ STARFAULT ★ AFTER HOURS ★ ', 'NIGHT-SKY DYED ★ QUIET STARS ★ EST 2026 ★ ']} velocity={60} className="mq" />
+        <ScrollVelocity texts={['STARFAULT ★ DROP 01 ★ AFTER HOURS ★ ', 'ZIP-UP AND SWEATS ★ SOLD AS A SET ★ EST 2026 ★ ']} velocity={60} className="mq" />
       </div>
 
       <section className="story backed" id="story">
         <Backdrop kind="blinds" />
         <div className="wrap story-grid">
           <div>
-            <h2>Born at 2:47 AM.</h2>
+            <h2>The first version wasn’t it.</h2>
           </div>
           <div className="story-body">
-            <p>Starfault started the way most good ideas do: way too late at night, with a phone face-down on the table and nothing but a sketchbook and a half-finished playlist.</p>
-            <p>We grew up on flip phones, burned CDs and long rides home under orange streetlights. Those nights felt bigger than the days. Nobody was watching, nobody was posting, and everything felt possible.</p>
-            <p>So we started making clothes that feel like that. Pieces dyed like a cloudy sky, printed with stars you only catch up close, and cut heavy enough to live in. Clothes for being somewhere, not for being seen.</p>
-            <p className="sign">Offline on purpose.</p>
+            <p>When I started this brand it had a different name and a completely different look. Quiet, earthy, minimal. It was fine. It also looked like everybody else, and nothing like what I wear.</p>
+            <p>So I scrapped it and went back to what I actually like: script lettering, crosses, stars, graphics you can see from across the street.</p>
+            <p>The first piece was going to be a hoodie with a skeleton hand holding a cracked disco ball. I still like that one. But I kept coming back to a zip-up with a cross on the chest, and once I drew the sweats to go with it, that became the drop.</p>
+            <p>I’m new at this and starting from zero. If you’re reading this now, you’re early.</p>
           </div>
         </div>
       </section>
@@ -85,9 +84,9 @@ export default function Home() {
       <section className="beliefs backed">
         <Backdrop kind="halftone" />
         <div className="wrap">
-          <h2>What we stand for</h2>
+          <h2>How I do this</h2>
           <div className="belief-grid">
-            {BELIEFS.map((b) => (
+            {HOW.map((b) => (
               <article key={b.title} className="belief">
                 <span className="star" aria-hidden="true" />
                 <h3>{b.title}</h3>
@@ -102,14 +101,14 @@ export default function Home() {
         <Backdrop kind="contour" />
         <div className="wrap">
           <h2>The drops</h2>
-          <p className="note">Every Starfault collection is a chapter, named after a feeling from the night.</p>
+          <p className="note">Three so far. Tap one to see where it’s at.</p>
           <div className="chapter-list">
             {DROPS.map((d) => <DropCard key={d.slug} drop={d} />)}
           </div>
         </div>
       </section>
 
-      <NightCity />
+      <BreakTheStar />
 
       <section className="enter backed">
         <Backdrop kind="trails" />
@@ -118,8 +117,8 @@ export default function Home() {
             <CircularText text="AFTER ★ HOURS ★ DROP ★ 01 ★ " size={170} fontSize={14} spinDuration={20} onHover="speedUp" color="currentColor" />
           </div>
           <div>
-            <h2>{OPEN_DROP ? 'The sky is open.' : 'The sky opens soon.'}</h2>
-            <p>Drop 01 is the After Hours set: the zip-up and the sweats, together.{!OPEN_DROP && ' It isn’t out yet.'}</p>
+            <h2>{OPEN_DROP ? 'Drop 01 is out.' : 'Drop 01 is next.'}</h2>
+            <p>The After Hours zip-up and sweats, sold together.{!OPEN_DROP && ' You can’t buy it yet, but you can look at it.'}</p>
             <Magnet padding={50} magnetStrength={3}>
               <Link to={OPEN_DROP ? '/shop' : '/drops/after-hours'} className="cta">{OPEN_DROP ? 'Shop After Hours' : 'See the drop'}</Link>
             </Magnet>

@@ -47,7 +47,7 @@ export default function Shop() {
         </div>
       </section>
       <div className="marquee" aria-hidden="true">
-        <ScrollVelocity texts={['FREE YOUR NIGHT ★ STARFAULT ★ OFFLINE ON PURPOSE ★ ']} velocity={50} className="mq" />
+        <ScrollVelocity texts={['STARFAULT ★ AFTER HOURS ★ EST 2026 ★ ']} velocity={50} className="mq" />
       </div>
     </Shell>
   );
