@@ -124,9 +124,9 @@ export function BackToTop() {
   return <button type="button" className={`to-top ${show ? 'show' : ''}`} onClick={go} aria-label="Back to top" tabIndex={show ? 0 : -1}><Icon name="up" /></button>;
 }
 
-/** Night is the default look. Day is the same site in daylight. */
+/** Black ink on white is the default look. Dark mode is the same print reversed. */
 export function ThemeToggle({withLabel = false}) {
-  const [light, setLight] = useState(false);
+  const [light, setLight] = useState(true);
   useEffect(() => {
     const read = () => setLight(document.documentElement.dataset.theme === 'light');
     read();
@@ -137,7 +137,7 @@ export function ThemeToggle({withLabel = false}) {
     const next = light ? 'dark' : 'light';
     document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem('hevzio-theme', next);
+      localStorage.setItem('stunna-theme', next);
     } catch {
       // Private windows may refuse. The choice then lasts for this visit only.
     }

@@ -3,6 +3,7 @@ import {IMPACT_Y, near, project} from './cityGL.js';
 import {lightAt} from './cityLife.js';
 import {seeded} from './cityArt.js';
 import fires from './fires.json';
+import {Mark} from '~/components/site/Mark.jsx';
 import {DropLock} from './DropLock.jsx';
 import {useCity} from './useCity.js';
 
@@ -191,7 +192,7 @@ export function ComingSoon() {
     <main className="soon">
       <img className="soon-canvas soon-still" src="/img/scene/poster-soon.webp" alt="" />
       <canvas ref={ref} className="soon-canvas" aria-hidden="true" />
-      <p className="soon-logo">HEVZIO</p>
+      <p className="soon-logo"><Mark /></p>
       <div className={`soon-copy ${words === null ? '' : words ? 'go' : 'wait'}`}>
         <DropLock onUnlock={() => { clock.current.flare = true; }} />
       </div>

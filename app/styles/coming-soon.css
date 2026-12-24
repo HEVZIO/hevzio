@@ -1,20 +1,20 @@
 body:has(.soon) { margin: 0; padding: 0; background: #0a0916; }
 body > main.soon { margin: 0; padding: 0; max-width: none; }
-.soon { position: relative; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; background: #0a0916; color: #efeaff; font-family: Inter, system-ui, sans-serif; }
+.soon { position: relative; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; background: #0a0916; color: #ffffff; font-family: Archivo, system-ui, sans-serif; }
 .soon-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .soon-still { object-fit: cover; }
 .soon canvas { opacity: 0; transition: opacity 0.6s; }
 .soon canvas.ready { opacity: 1; }
-.soon-logo { position: absolute; top: 24px; left: 0; right: 0; margin: 0; text-align: center; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 20px; letter-spacing: -0.02em; }
+.soon-logo { position: absolute; top: 24px; left: 0; right: 0; margin: 0; text-align: center; font-family: Archivo, sans-serif; font-weight: 900; font-size: 20px; letter-spacing: -0.02em; }
 /* The words wait for the crash. If the scene never starts, they show up on their own. */
 .soon-copy { position: absolute; inset: 21% 0 auto; padding: 0 16px; text-align: center; text-shadow: 0 2px 30px rgba(8, 4, 10, 0.85); animation: soon-in 1s 16s both; }
 .soon-copy.wait { animation: none; visibility: hidden; opacity: 0; }
 .soon-copy.go { animation: soon-in 1.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.soon-copy h1 { margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(44px, 10.4vw, 148px); line-height: 0.98; letter-spacing: -0.045em; }
+.soon-copy h1 { margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(44px, 10.4vw, 148px); line-height: 0.98; letter-spacing: -0.045em; }
 .soon-copy > p { margin: 20px 0 0; font-size: clamp(17px, 2vw, 23px); font-weight: 600; }
-.soon-again { position: absolute; right: 16px; bottom: 16px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(239, 234, 255, 0.4); background: rgba(9, 8, 15, 0.66); color: inherit; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer; }
-.soon-again:hover { border-color: #c9b8ff; }
-.soon-again:focus-visible { outline: 2px solid #c9b8ff; outline-offset: 3px; }
+.soon-again { position: absolute; right: 16px; bottom: 16px; min-height: 44px; padding: 0 18px; border-radius: 0; border: 1px solid rgba(239, 234, 255, 0.4); background: rgba(9, 8, 15, 0.66); color: inherit; font: 600 14px Archivo, system-ui, sans-serif; cursor: pointer; }
+.soon-again:hover { border-color: #ffffff; }
+.soon-again:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
 @keyframes soon-in { from { opacity: 0; transform: scale(1.12); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
 @media (max-width: 600px) { .soon-copy h1 { font-size: 16.5vw; } }
 @media (max-height: 560px) { .soon-copy { inset: 16% 0 auto; } .soon-copy h1 { font-size: clamp(40px, 9vw, 72px); } }
@@ -23,13 +23,13 @@ body > main.soon { margin: 0; padding: 0; max-width: none; }
 /* the locked drop */
 .soon-copy { inset: 17% 0 auto; }
 .soon-copy h1 { overflow-wrap: anywhere; }
-.lock-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: #efeaff; color: #120e22; font: 700 16px Inter, system-ui, sans-serif; cursor: pointer; transition: background 0.2s, transform 0.12s; }
-.lock-btn.lock-start { color: #120e22; margin-left: auto; margin-right: auto; letter-spacing: 0; line-height: 1.2; text-shadow: none; font-family: Inter, system-ui, sans-serif; min-height: 62px; margin-top: 30px; padding: 0 34px; font-size: 19px; box-shadow: 0 0 60px rgba(255, 150, 70, 0.4); }
-.lock-btn:hover:not(:disabled) { background: #c9b8ff; }
+.lock-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 0; background: #ffffff; color: #120e22; font: 700 16px Archivo, system-ui, sans-serif; cursor: pointer; transition: background 0.2s, transform 0.12s; }
+.lock-btn.lock-start { color: #120e22; margin-left: auto; margin-right: auto; letter-spacing: 0; line-height: 1.2; text-shadow: none; font-family: Archivo, system-ui, sans-serif; min-height: 62px; margin-top: 30px; padding: 0 34px; font-size: 19px; box-shadow: 0 0 60px rgba(255, 150, 70, 0.4); }
+.lock-btn:hover:not(:disabled) { background: #ffffff; }
 .lock-btn:active { transform: scale(0.97); }
 .lock-btn:disabled { opacity: 0.55; cursor: default; }
 .soon .ico { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.lock-box { position: relative; width: min(560px, 100%); box-sizing: border-box; margin: 30px auto 0; padding: 20px 64px 22px 22px; border: 1px solid rgba(255, 170, 110, 0.5); border-radius: 20px; background: rgba(9, 6, 10, 0.84); text-align: left; text-shadow: none; animation: lock-in 0.3s; }
+.lock-box { position: relative; width: min(560px, 100%); box-sizing: border-box; margin: 30px auto 0; padding: 20px 64px 22px 22px; border: 1px solid rgba(255, 170, 110, 0.5); border-radius: 0; background: rgba(9, 6, 10, 0.84); text-align: left; text-shadow: none; animation: lock-in 0.3s; }
 .lock-box.cracked { border-color: #6ee7a8; box-shadow: 0 0 80px rgba(110, 231, 168, 0.3); }
 .lock-code { display: grid; grid-template-columns: repeat(10, 1fr); height: 44px; align-items: center; font: 700 clamp(20px, 5.4vw, 32px)/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; text-align: center; color: #ffb27a; }
 .lock-code .on { color: #6ee7a8; }
@@ -40,24 +40,30 @@ body > main.soon { margin: 0; padding: 0; max-width: none; }
 .lock-meter { display: block; height: 3px; margin-top: 12px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
 .lock-meter i { display: block; height: 100%; background: #6ee7a8; transform-origin: 0 50%; }
 @keyframes lock-in { from { opacity: 0; transform: translateY(12px); } }
-.line-form { width: min(560px, 100%); max-width: none; box-sizing: border-box; margin: 26px auto 0; padding: 22px; border-radius: 24px; background: rgba(9, 6, 10, 0.84); text-align: left; text-shadow: none; animation: lock-in 0.4s; }
+.line-form { width: min(560px, 100%); max-width: none; box-sizing: border-box; margin: 26px auto 0; padding: 22px; border-radius: 0; background: rgba(9, 6, 10, 0.84); text-align: left; text-shadow: none; animation: lock-in 0.4s; }
 .line-form label { display: block; margin-bottom: 12px; font-weight: 600; font-size: 17px; }
 .line-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.line-form input[type='email'] { flex: 1 1 220px; min-width: 0; min-height: 52px; box-sizing: border-box; padding: 0 20px; border: 1px solid rgba(239, 234, 255, 0.4); border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #fff; font: 17px Inter, system-ui, sans-serif; }
+.line-form input[type='email'] { flex: 1 1 220px; min-width: 0; min-height: 52px; box-sizing: border-box; padding: 0 20px; border: 1px solid rgba(239, 234, 255, 0.4); border-radius: 0; background: rgba(255, 255, 255, 0.08); color: #fff; font: 17px Archivo, system-ui, sans-serif; }
 .line-form input::placeholder { color: #a49dbd; }
 .line-form input[aria-invalid='true'] { border-color: #ff8a80; }
 .line-row .lock-btn { flex: 0 1 auto; }
 .line-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .line-problem { margin: 10px 0 0; min-height: 1.4em; font-size: 15px; color: #ff9c92; }
 .line-form small { display: block; font-size: 13.5px; line-height: 1.5; color: #b9b1d1; }
-.soon-copy a { color: #c9b8ff; }
-.pass { position: relative; display: flex; flex-wrap: wrap; gap: 16px 40px; width: min(560px, 100%); box-sizing: border-box; margin: 26px auto 0; padding: 22px 26px; border-radius: 20px; background: #efeaff; color: #17122a; text-align: left; text-shadow: none; overflow: hidden; animation: lock-in 0.4s; }
+.soon-copy a { color: #ffffff; }
+.pass { position: relative; display: flex; flex-wrap: wrap; gap: 16px 40px; width: min(560px, 100%); box-sizing: border-box; margin: 26px auto 0; padding: 22px 26px; border-radius: 0; background: #ffffff; color: #17122a; text-align: left; text-shadow: none; overflow: hidden; animation: lock-in 0.4s; }
 .pass small { display: block; font-size: 14px; color: #5a5272; }
 .pass b { font-size: 19px; overflow-wrap: anywhere; }
 .pass i { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgba(150, 110, 255, 0.4) 50%, transparent 58%) 0 0 / 260% 100%; animation: pass-shine 3.6s linear infinite; }
 @keyframes pass-shine { from { background-position: 120% 0; } to { background-position: -60% 0; } }
-.lock-link { min-height: 44px; margin-top: 12px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(9, 6, 10, 0.7); color: #d6d0ea; font: 15px Inter, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.soon :is(button, input, a):focus-visible { outline: 2px solid #c9b8ff; outline-offset: 3px; }
+.lock-link { min-height: 44px; margin-top: 12px; padding: 0 18px; border: 0; border-radius: 0; background: rgba(9, 6, 10, 0.7); color: #d6d0ea; font: 15px Archivo, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.soon :is(button, input, a):focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
 @media (max-width: 600px) { .soon-copy { inset: 13% 0 auto; } .soon-copy h1 { font-size: 14.6vw; } .line-row .lock-btn { flex: 1 1 100%; } }
 @media (max-height: 640px) { .soon { min-height: 560px; } .soon-copy { inset: 76px 0 auto; } .soon-copy h1 { font-size: clamp(34px, 8vw, 64px); } .lock-btn.lock-start { margin-top: 18px; } .line-form, .pass, .lock-box { margin-top: 16px; } }
 @media (prefers-reduced-motion: reduce) { .pass i { display: none; } .lock-box, .line-form, .pass { animation: none; } }
+
+/* one color */
+.soon { filter: grayscale(1) contrast(1.12); }
+.soon-copy h1 { font-stretch: 125%; text-transform: uppercase; }
+.soon-logo { top: 20px; }
+.soon-logo .mark { display: block; width: clamp(170px, 20vw, 290px); aspect-ratio: 2.62; margin: 0 auto; background: currentColor; -webkit-mask: url(/img/stunna.svg) center / contain no-repeat; mask: url(/img/stunna.svg) center / contain no-repeat; }

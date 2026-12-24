@@ -1,11 +1,7 @@
 import {Link} from 'react-router';
-import ShinyText from '~/components/rb/ShinyText.jsx';
 import ScrollVelocity from '~/components/rb/ScrollVelocity.jsx';
-import StarBorder from '~/components/rb/StarBorder.jsx';
 import CircularText from '~/components/rb/CircularText.jsx';
-import DecryptedText from '~/components/rb/DecryptedText.jsx';
 import Magnet from '~/components/rb/Magnet.jsx';
-import {NightSky} from '~/components/live/NightSky.jsx';
 import {StoneWord} from '~/components/live/StoneWord.jsx';
 import {HiddenSky} from '~/components/live/HiddenSky.jsx';
 import {NightCity} from '~/components/live/NightCity.jsx';
@@ -17,11 +13,11 @@ import siteStyles from '~/styles/site.css?url';
 export const links = () => [{rel: 'stylesheet', href: siteStyles}];
 
 export const meta = () => [
-  {title: 'HEVZIO | Offline on purpose'},
+  {title: 'Stunna | Offline on purpose'},
   {
     name: 'description',
     content:
-      'HEVZIO is a streetwear label for the hours after midnight. Cloud-wash dyes, quiet star prints and pieces made for the night.',
+      'Stunna is a streetwear label for the hours after midnight. Cloud-wash dyes, quiet star prints and pieces made for the night.',
   },
 ];
 
@@ -45,27 +41,27 @@ const BELIEFS = [
 export default function Home() {
   return (
     <Shell>
-      <section className="hero hero-full" id="top">
-        <div className="sky" aria-hidden="true">
-          <NightSky />
-        </div>
-        <div className="hero-center">
-          <p className="kicker"><ShinyText text="Est. 2026 · Offline on purpose" color="#a49dbd" shineColor="#ffffff" speed={3} /></p>
-          <h1 className="word">
-            <DecryptedText text="HEVZIO" animateOn="view" sequential revealDirection="start" speed={60} characters="HEVZIO✦★☆*+#" />
+      <section className="hero front" id="top">
+        <div className="wrap front-in">
+          <h1 className="front-mark">
+            <span className="sr">Stunna</span>
+            <span className="fm-letters" aria-hidden="true" />
+            <span className="fm-star" aria-hidden="true" />
           </h1>
-          <p className="lede">A clothing label for the hours after midnight. For late drives, empty parking lots and the people who come alive when everyone else is asleep.</p>
-          <div className="ctas center">
-            <Magnet padding={60} magnetStrength={3}>
-              <StarBorder as={Link} to="/shop" color="#c9b8ff" stars={2} sparkle radius={999} className="cta">Enter the shop</StarBorder>
-            </Magnet>
-            <a className="ghost" href="#story">Read the story</a>
+          <div className="front-row">
+            <p className="lede">A clothing label for the hours after midnight. For late drives, empty parking lots and the people who come alive when everyone else is asleep.</p>
+            <div className="ctas">
+              <Magnet padding={50} magnetStrength={4}>
+                <Link to="/shop" className="cta">Enter the shop</Link>
+              </Magnet>
+              <a className="ghost" href="#story">Read the story</a>
+            </div>
           </div>
         </div>
       </section>
 
       <div className="marquee" aria-hidden="true">
-        <ScrollVelocity texts={['OFFLINE ON PURPOSE ✦ HEVZIO ✦ AFTER HOURS ✦ ', 'NIGHT-SKY DYED ✦ QUIET STARS ✦ EST 2026 ✦ ']} velocity={60} className="mq" />
+        <ScrollVelocity texts={['OFFLINE ON PURPOSE ★ STUNNA ★ AFTER HOURS ★ ', 'NIGHT-SKY DYED ★ QUIET STARS ★ EST 2026 ★ ']} velocity={60} className="mq" />
       </div>
 
       <StoneWord />
@@ -76,7 +72,7 @@ export default function Home() {
             <h2>Born at 2:47 AM.</h2>
           </div>
           <div className="story-body">
-            <p>HEVZIO started the way most good ideas do: way too late at night, with a phone face-down on the table and nothing but a sketchbook and a half-finished playlist.</p>
+            <p>Stunna started the way most good ideas do: way too late at night, with a phone face-down on the table and nothing but a sketchbook and a half-finished playlist.</p>
             <p>We grew up on flip phones, burned CDs and long rides home under orange streetlights. Those nights felt bigger than the days. Nobody was watching, nobody was posting, and everything felt possible.</p>
             <p>So we started making clothes that feel like that. Pieces dyed like a cloudy sky, printed with stars you only catch up close, and cut heavy enough to live in. Clothes for being somewhere, not for being seen.</p>
             <p className="sign">Offline on purpose.</p>
@@ -92,7 +88,7 @@ export default function Home() {
           <div className="belief-grid">
             {BELIEFS.map((b) => (
               <article key={b.title} className="belief">
-                <span className="star" aria-hidden="true">✦</span>
+                <span className="star" aria-hidden="true" />
                 <h3>{b.title}</h3>
                 <p>{b.body}</p>
               </article>
@@ -104,7 +100,7 @@ export default function Home() {
       <section className="chapters" id="chapters">
         <div className="wrap">
           <h2>The drops</h2>
-          <p className="note">Every HEVZIO collection is a chapter, named after a feeling from the night.</p>
+          <p className="note">Every Stunna collection is a chapter, named after a feeling from the night.</p>
           <div className="chapter-list">
             {DROPS.map((d) => <DropCard key={d.slug} drop={d} />)}
           </div>
@@ -116,13 +112,13 @@ export default function Home() {
       <section className="enter">
         <div className="wrap enter-in">
           <div className="enter-badge" aria-hidden="true">
-            <CircularText text="AFTER ✦ HOURS ✦ DROP ✦ 01 ✦ " size={170} fontSize={14} spinDuration={20} onHover="speedUp" color="#efeaff" />
+            <CircularText text="AFTER ★ HOURS ★ DROP ★ 01 ★ " size={170} fontSize={14} spinDuration={20} onHover="speedUp" color="currentColor" />
           </div>
           <div>
             <h2>{OPEN_DROP ? 'The sky is open.' : 'The sky opens soon.'}</h2>
             <p>Drop 01 is the After Hours set: the zip-up and the sweats, together.{!OPEN_DROP && ' It isn’t out yet.'}</p>
             <Magnet padding={50} magnetStrength={3}>
-              <StarBorder as={Link} to={OPEN_DROP ? '/shop' : '/drops/after-hours'} color="#c9b8ff" stars={2} sparkle radius={999} className="cta">{OPEN_DROP ? 'Shop After Hours' : 'See the drop'}</StarBorder>
+              <Link to={OPEN_DROP ? '/shop' : '/drops/after-hours'} className="cta">{OPEN_DROP ? 'Shop After Hours' : 'See the drop'}</Link>
             </Magnet>
           </div>
         </div>

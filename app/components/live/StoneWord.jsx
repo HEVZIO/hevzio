@@ -95,7 +95,7 @@ export function StoneWord({lines = ['AFTER', 'HOURS']}) {
       g.textAlign = 'center';
       g.textBaseline = 'middle';
       let font = 400;
-      const set = () => (g.font = `900 ${font}px Unbounded, sans-serif`);
+      const set = () => (g.font = `900 ${font}px Archivo, sans-serif`);
       set();
       const widest = Math.max(...rows.map((r) => g.measureText(r).width));
       font = Math.min((font * w * 0.92) / widest, (h * 0.74) / rows.length);
@@ -168,7 +168,7 @@ export function StoneWord({lines = ['AFTER', 'HOURS']}) {
     picture.onload = () => {
       sheet = picture;
       build();
-      document.fonts?.load('900 100px Unbounded', lines.join('')).then(build, () => {});
+      document.fonts?.load('900 100px Archivo', lines.join('')).then(build, () => {});
     };
     picture.src = '/img/scene/gems.webp';
 

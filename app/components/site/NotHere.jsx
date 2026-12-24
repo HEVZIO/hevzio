@@ -1,4 +1,5 @@
 import {Link} from 'react-router';
+import {Mark} from './Mark.jsx';
 
 /** What visitors see when a page is missing or won't open. */
 export function NotHere({status}) {
@@ -6,7 +7,7 @@ export function NotHere({status}) {
   return (
     <main className="not-here">
       <img src="/img/scene/stars.webp" alt="" />
-      <Link to="/" className="logo">HEVZIO</Link>
+      <Link to="/" className="logo"><Mark /></Link>
       <div>
         <p className="nh-code">{status}</p>
         <h1>{missing ? 'Nothing out here.' : 'This page didn’t open.'}</h1>

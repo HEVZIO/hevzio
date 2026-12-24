@@ -6,7 +6,7 @@ import {FAQ, FAQ_UPDATED, longDate} from '~/lib/siteInfo.js';
 import siteStyles from '~/styles/site.css?url';
 
 export const links = () => [{rel: 'stylesheet', href: siteStyles}];
-export const meta = () => [{title: 'Questions | HEVZIO'}, {name: 'description', content: 'Sizes, shipping, tracking and drops: answers to the questions HEVZIO gets most.'}];
+export const meta = () => [{title: 'Questions | Stunna'}, {name: 'description', content: 'Sizes, shipping, tracking and drops: answers to the questions Stunna gets most.'}];
 
 export default function Faq() {
   const {hash} = useLocation();

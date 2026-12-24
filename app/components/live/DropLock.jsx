@@ -134,7 +134,7 @@ export function DropLock({onUnlock}) {
             {problem}
             {problem === PROBLEMS.busy && <> Or <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Put me in line for the drop')}`}>email us</a> to be added.</>}
           </p>
-          <small>By joining you agree to get emails from HEVZIO. Unsubscribe any time. <Link to="/policies/privacy-policy">Privacy policy</Link></small>
+          <small>By joining you agree to get emails from Stunna. Unsubscribe any time. <Link to="/policies/privacy-policy">Privacy policy</Link></small>
         </fetcher.Form>
       </>
     );

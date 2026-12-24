@@ -1,4 +1,4 @@
-// Shared by the HEVZIO city scenes: sky colors through the night, and repeatable randomness.
+// Shared by the Stunna city scenes: sky colors through the night, and repeatable randomness.
 
 const SKY = [
   [0, [44, 32, 74], [150, 92, 128]],

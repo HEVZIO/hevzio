@@ -62,7 +62,7 @@ export function links() {
     {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous'},
     {
       rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Inter:wght@400;500;600&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap',
     },
   ];
 }
@@ -104,7 +104,7 @@ export async function loader(args) {
  * @param {Route.LoaderArgs}
  */
 async function loadCriticalData({context}) {
-  // The HEVZIO page draws its own navigation, so no menu queries are needed here.
+  // The Stunna page draws its own navigation, so no menu queries are needed here.
   return {comingSoon: await isComingSoon(context.storefront)};
 }
 
@@ -153,10 +153,10 @@ export function Layout({children}) {
   const nonce = useNonce();
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
-        {/* Runs before anything is drawn, so a saved light mode never flashes dark first. */}
-        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{__html: "try{if(localStorage.getItem('hevzio-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}"}} />
+        {/* Runs before anything is drawn, so a saved dark mode never flashes light first. */}
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{__html: "try{if(localStorage.getItem('stunna-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}"}} />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <link rel="stylesheet" href={resetStyles}></link>
@@ -190,7 +190,7 @@ export default function App() {
       shop={data.shop}
       consent={data.consent}
     >
-      {/* The HEVZIO page draws its own nav, bag drawer and footer. */}
+      {/* The Stunna page draws its own nav, bag drawer and footer. */}
       {data.comingSoon && !policy ? <ComingSoon /> : <Outlet />}
     </Analytics.Provider>
   );

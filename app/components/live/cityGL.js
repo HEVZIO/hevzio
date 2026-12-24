@@ -1,4 +1,4 @@
-// The HEVZIO city, live. Path-traced pictures of one street (lit by sky, by street lamps, by windows, and wrecked)
+// The Stunna city, live. Path-traced pictures of one street (lit by sky, by street lamps, by windows, and wrecked)
 // are relit and combined here every frame, with real sky photos behind and simulated fire on top.
 
 const PLATE = 16 / 9;

@@ -6,7 +6,7 @@ import {CONTACT_EMAIL} from '~/lib/siteInfo.js';
 import siteStyles from '~/styles/site.css?url';
 
 export const links = () => [{rel: 'stylesheet', href: siteStyles}];
-export const meta = () => [{title: 'Contact | HEVZIO'}, {name: 'description', content: 'Get in touch with HEVZIO about an order, a size or anything else.'}];
+export const meta = () => [{title: 'Contact | Stunna'}, {name: 'description', content: 'Get in touch with Stunna about an order, a size or anything else.'}];
 
 /** Writes the email for the visitor and opens it in their own email app, where they press send. */
 export default function Contact() {
@@ -25,7 +25,7 @@ export default function Contact() {
       e.currentTarget.message.focus();
       return;
     }
-    const subject = form.order.trim() ? `Order ${form.order.trim()}` : 'Message from the HEVZIO site';
+    const subject = form.order.trim() ? `Order ${form.order.trim()}` : 'Message from the Stunna site';
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(form.message.trim())}`;
     setOpened(true);
   };

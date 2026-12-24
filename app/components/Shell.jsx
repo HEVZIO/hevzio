@@ -5,6 +5,7 @@ import ClickSpark from '~/components/rb/ClickSpark.jsx';
 import {BagButton} from '~/components/live/BagButton.jsx';
 import {NightClock} from '~/components/live/NightClock.jsx';
 import {CookieBanner, openCookieSettings} from '~/components/site/CookieBanner.jsx';
+import {Mark} from '~/components/site/Mark.jsx';
 import {Icon} from '~/components/site/Icons.jsx';
 import {SearchPanel} from '~/components/site/Search.jsx';
 import {BackToTop, ConfirmModal, ProgressBars, ThemeToggle, ToastProvider, useToast} from '~/components/site/ui.jsx';
@@ -79,11 +80,11 @@ export function Shell({children}) {
   return (
     <ToastProvider>
     <BagContext.Provider value={{openBag: openAfterAdd, stopBag}}>
-      <ClickSpark sparkColor={['#fff4dc', '#ffffff', '#ffc98a']} shape="streak" sparkSize={9} sparkRadius={34} sparkCount={11}>
+      <ClickSpark sparkColor={['#111113', '#8a8a8e', '#ffffff']} shape="streak" sparkSize={9} sparkRadius={34} sparkCount={11}>
         <a className="skip" href="#main">Skip to content</a>
         <ProgressBars />
         <header className={`nav ${down ? 'down' : ''}`}>
-          <Link to="/" className="logo">HEVZIO</Link>
+          <Link to="/" className="logo"><Mark /></Link>
           <nav className="links" aria-label="Main">
             {PAGES.map(([to, name]) => <Link key={to} to={to}>{name}</Link>)}
             <Link to="/contact" className="contact-btn">Contact</Link>
@@ -109,14 +110,14 @@ export function Shell({children}) {
 
         <footer className="foot">
           <div className="wrap fgrid">
-            <Link to="/" className="logo">HEVZIO</Link>
+            <Link to="/" className="logo"><Mark /></Link>
             <nav aria-label="Footer">
               {PAGES.map(([to, name]) => <Link key={to} to={to}>{name}</Link>)}
               <Link to="/contact">Contact</Link>
               <Link to="/policies/privacy-policy">Privacy</Link>
               <button type="button" onClick={openCookieSettings}>Cookies</button>
             </nav>
-            <p>© {new Date().getFullYear()} HEVZIO. Offline on purpose.</p>
+            <p>© {new Date().getFullYear()} Stunna. Offline on purpose.</p>
           </div>
         </footer>
 
