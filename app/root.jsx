@@ -16,6 +16,7 @@ import appStyles from '~/styles/app.css?url';
 import soonStyles from '~/styles/coming-soon.css?url';
 import siteStyles from '~/styles/site.css?url';
 import {NotHere} from '~/components/site/NotHere.jsx';
+import {isClosed} from '~/lib/siteSwitch.js';
 import {ComingSoon} from '~/components/live/ComingSoon.jsx';
 
 /**
@@ -62,7 +63,7 @@ export function links() {
     {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous'},
     {
       rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@400..800&display=swap',
     },
   ];
 }
@@ -105,31 +106,15 @@ export async function loader(args) {
  */
 async function loadCriticalData({context}) {
   // The Stunna page draws its own navigation, so no menu queries are needed here.
-  return {comingSoon: await isComingSoon(context.storefront)};
+  return {comingSoon: await closed(context.storefront)};
 }
 
-/**
- * The switch for the "Coming soon" screen is the page called "Coming soon" in
- * Shopify admin: visible means the whole site shows the screen, hidden means it is open.
- */
-async function isComingSoon(storefront) {
-  try {
-    const {page} = await storefront.query(COMING_SOON_QUERY, {cache: storefront.CacheNone()});
-    return Boolean(page);
-  } catch (error) {
+/** If the switch can't be read, the site stays open. */
+const closed = (storefront) =>
+  isClosed(storefront).catch((error) => {
     console.error(error);
     return false;
-  }
-}
-
-const COMING_SOON_QUERY = `#graphql
-  query ComingSoonSwitch($country: CountryCode, $language: LanguageCode)
-  @inContext(country: $country, language: $language) {
-    page(handle: "coming-soon") {
-      id
-    }
-  }
-`;
+  });
 
 /**
  * Load data for rendering content below the fold. This data is deferred and will be

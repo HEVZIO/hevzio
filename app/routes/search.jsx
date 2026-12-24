@@ -13,6 +13,7 @@ const PLACES = [
   ...DROPS.map((d) => ({kind: `${d.tag} · ${d.status}`, title: d.name, to: `/drops/${d.slug}`, text: `${d.tag} ${d.name} ${d.body} drop`})),
   ...FAQ.map((f) => ({kind: 'Question', title: f.q, to: `/faq#${f.id}`, text: `${f.q} ${f.a} ${f.also ?? ''}`})),
   {kind: 'Page', title: 'Our story', to: '/#story', text: 'story about brand stunna born night'},
+  {kind: 'Page', title: 'Games', to: '/arcade', text: 'games arcade play night drive code breaker lights out'},
   {kind: 'Page', title: 'Contact us', to: '/contact', text: 'contact email help support message returns refund exchange'},
   {kind: 'Page', title: 'Privacy policy', to: '/policies/privacy-policy', text: 'privacy policy cookies data'},
 ];

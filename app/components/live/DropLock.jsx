@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {Link, useFetcher} from 'react-router';
 import {Icon} from '~/components/site/Icons.jsx';
+import {NotifySwitch} from './notify.jsx';
 import {CONTACT_EMAIL} from '~/lib/siteInfo.js';
 
 const WORD = 'AFTERHOURS';
@@ -23,22 +24,31 @@ const PROBLEMS = {
   busy: 'The line isn’t answering right now, so you’re not in yet. Try again in a moment.',
 };
 
+/** The lines the terminal has printed so far. */
+function Log({lines}) {
+  return (
+    <div className="tm-log" aria-hidden="true">
+      {lines.map((l) => <p key={l}>{l}</p>)}
+    </div>
+  );
+}
+
 /**
- * The locked drop. One tap types an encrypted password by itself, cracks it, and opens the line,
- * where an email saves the visitor's place.
+ * The way into the line. One tap types an encrypted password by itself, cracks it, and opens the line,
+ * where an email saves the visitor's place. `onStep` hears about every stage.
  */
-export function DropLock({onUnlock}) {
+export function DropLock({onStep}) {
   // locked, typing, cracking, open, in
   const [step, setStep] = useState('locked');
   const [code, setCode] = useState('');
   const [solved, setSolved] = useState(0);
-  const [seen, setSeen] = useState(false);
+  const [seen, setSeen] = useState(true);
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState(null);
   const fetcher = useFetcher();
   const input = useRef(null);
-  const unlock = useRef(onUnlock);
-  unlock.current = onUnlock;
+  const tell = useRef(onStep);
+  tell.current = onStep;
   const busy = fetcher.state !== 'idle';
 
   // Someone who already joined comes back to their pass.
@@ -48,6 +58,8 @@ export function DropLock({onUnlock}) {
     setPass(saved);
     setStep('in');
   }, []);
+
+  useEffect(() => tell.current?.(step), [step]);
 
   useEffect(() => {
     if (step !== 'typing' && step !== 'cracking') return undefined;
@@ -70,7 +82,6 @@ export function DropLock({onUnlock}) {
         setSolved(done);
         setCode(WORD.slice(0, done) + cipher(Math.max(0, WORD.length - done)));
         if (done >= WORD.length) {
-          unlock.current?.();
           id = setTimeout(() => setStep('open'), 900);
         } else id = setTimeout(turn, 42);
       };
@@ -108,27 +119,30 @@ export function DropLock({onUnlock}) {
     const at = new Date(pass.at);
     return (
       <>
+        <Log lines={['> join --line stunna', 'saved. position locked.']} />
         <h1>You’re in line</h1>
-        <div className="pass" role="status">
-          <div><small>Pass for</small><b>{pass.email}</b></div>
-          <div><small>Joined</small><b>{at.toLocaleDateString('en-US', {month: 'short', day: 'numeric'})}, {at.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit', second: '2-digit'})}</b></div>
-          <i aria-hidden="true" />
+        <div className="tm-pass" role="status">
+          <div><small>pass</small><b>{pass.email}</b></div>
+          <div><small>joined</small><b>{at.toLocaleDateString('en-US', {month: 'short', day: 'numeric'})}, {at.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit', second: '2-digit'})}</b></div>
         </div>
         <p>We’ll email you when the drop opens.</p>
-        <button type="button" className="lock-link" onClick={() => { setEmail(''); fetcher.reset?.(); setStep('open'); setPass(null); try { localStorage.removeItem(KEY); } catch { /* nothing was saved */ } }}>Use a different email</button>
+        <NotifySwitch />
+        <button type="button" className="tm-link" onClick={() => { setEmail(''); fetcher.reset?.(); setStep('open'); setPass(null); try { localStorage.removeItem(KEY); } catch { /* nothing was saved */ } }}>Use a different email</button>
       </>
     );
   }
   if (step === 'open') {
     return (
       <>
+        <Log lines={['> unlock --key **********', 'password accepted.']} />
         <h1>Access granted</h1>
-        <fetcher.Form method="post" action="/line" className="line-form" noValidate>
-          <label htmlFor="line-email">Your email saves your place in line for the drop.</label>
-          <div className="line-row">
+        <fetcher.Form method="post" action="/line" className="tm-form" noValidate>
+          <label htmlFor="line-email">Your email saves your place in line.</label>
+          <div className="tm-row">
+            <span aria-hidden="true">&gt;</span>
             <input ref={input} id="line-email" type="email" name="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email" inputMode="email" maxLength={200} aria-invalid={Boolean(problem)} aria-describedby="line-problem" />
             <input className="line-trap" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-            <button type="submit" className="lock-btn" disabled={busy || !email.trim()} aria-busy={busy}>{busy ? 'Joining…' : 'Join the line'}</button>
+            <button type="submit" className="tm-btn" disabled={busy || !email.trim()} aria-busy={busy}>{busy ? 'Joining…' : 'Join the line'}</button>
           </div>
           <p id="line-problem" className="line-problem" role="alert">
             {problem}
@@ -141,12 +155,13 @@ export function DropLock({onUnlock}) {
   }
   return (
     <>
-      <h1>Drop locked</h1>
+      <Log lines={running ? ['> connect stunna.line', 'secure channel open.', '> unlock --key'] : ['> connect stunna.line', 'site offline. line is open.']} />
+      <h1>Get in line</h1>
       {running ? (
         <div className={`lock-box ${cracked ? 'cracked' : ''}`}>
           <span className="lock-code" aria-hidden="true">
             {Array.from({length: WORD.length}, (_, i) => (
-              <span key={i} className={i < solved ? 'on' : ''}>{i < code.length ? (seen || i < solved ? code[i] : '•') : ''}</span>
+              <span key={i} className={i < solved ? 'on' : ''}>{i < code.length ? (seen || i < solved ? code[i] : '•') : i === code.length ? '_' : ''}</span>
             ))}
           </span>
           <button type="button" className="lock-eye" onClick={() => setSeen((s) => !s)} aria-pressed={seen} aria-label="Show password"><Icon name={seen ? 'eyeOff' : 'eye'} /></button>
@@ -155,8 +170,8 @@ export function DropLock({onUnlock}) {
         </div>
       ) : (
         <>
-          <p>There’s a line for the next one.</p>
-          <button type="button" className="lock-btn lock-start" onClick={start}><Icon name="lock" />Enter password</button>
+          <p>The site is down until the next drop. Crack the password to get in line.</p>
+          <button type="button" className="tm-btn tm-start" onClick={start}><Icon name="lock" />Enter password</button>
         </>
       )}
     </>

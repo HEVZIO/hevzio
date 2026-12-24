@@ -25,7 +25,7 @@ export const LOCAL_IMAGES = {
 const BagContext = createContext({openBag: () => {}, stopBag: () => {}});
 export const useBag = () => useContext(BagContext);
 
-const PAGES = [['/#story', 'Story'], ['/#chapters', 'Drops'], ['/shop', 'Shop'], ['/faq', 'Questions']];
+const PAGES = [['/#story', 'Story'], ['/#chapters', 'Drops'], ['/shop', 'Shop'], ['/arcade', 'Games'], ['/faq', 'Questions']];
 
 /** Shared frame for every page: nav, search, click sparks, bag drawer, cookie choice and footer. */
 export function Shell({children}) {
