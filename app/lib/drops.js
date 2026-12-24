@@ -1,11 +1,13 @@
 /**
  * Every drop on the site. The home page cards and the /drops/<slug> pages both read this list.
+ * `last` leaves out the strip at the bottom of the drop's page that leads to the next one.
  * `products` holds Shopify product handles. They stay out of the shop, the search and the drop's page, with no way
  * to buy them on this site, until the drop's status is 'Out now'. Changing that one word opens the drop everywhere.
  */
 export const DROPS = [
   {
     slug: 'after-hours',
+    last: true,
     tag: 'Drop 01',
     name: 'After Hours',
     status: 'Coming soon',

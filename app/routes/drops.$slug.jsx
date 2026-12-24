@@ -30,7 +30,7 @@ export async function loader({params, context}) {
         }),
     ),
   );
-  return {drop, products: found.filter(Boolean), next: DROPS[(index + 1) % DROPS.length]};
+  return {drop, products: found.filter(Boolean), next: drop.last ? null : DROPS[(index + 1) % DROPS.length]};
 }
 
 export default function DropPage() {
@@ -69,14 +69,14 @@ export default function DropPage() {
         </div>
         </section>
 
-        <Link to={`/drops/${next.slug}`} prefetch="intent" className="next-drop backed" style={{'--glow': next.glow}}>
+        {next && <Link to={`/drops/${next.slug}`} prefetch="intent" className="next-drop backed" style={{'--glow': next.glow}}>
           <Backdrop kind="pulse" />
           <span className="wrap">
             <span className="next-label">Next: {next.tag}</span>
             <strong>{next.name}</strong>
             <DropArt kind={next.art} />
           </span>
-        </Link>
+        </Link>}
       </article>
     </Shell>
   );
