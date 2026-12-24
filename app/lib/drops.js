@@ -14,7 +14,7 @@ export const DROPS = [
     art: 'moon',
     glow: '201, 184, 255',
     products: ['after-hours-set'],
-    body: 'Zip-up and sweats, sold as a set. After Hours script and a white cross on the chest, script down one leg.',
+    body: 'Hoodies, zip-ups, sweats and other pieces built around the After Hours script. Some are loud, some are plain, and they all go together.',
   },
   {
     slug: '3-am',
