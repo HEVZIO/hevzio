@@ -1,5 +1,5 @@
-:root, [data-theme] { --bg: #fff; --ink: #111113; --dim: #55555a; --lav: #111113; --slate: #77777c; --line: rgba(17, 17, 19, 0.2); --card: #fff; --band: #f1f1f2; --panel: #fff; --glass: #fff; --on: #fff; }
-[data-theme='dark'], .hidden-sky, .night, .scene { --bg: #0c0c0e; --ink: #fff; --dim: #b4b4b9; --lav: #fff; --slate: #96969b; --line: rgba(255, 255, 255, 0.24); --card: #141416; --band: #151517; --panel: #141416; --glass: #0c0c0e; --on: #111113; color: var(--ink); }
+:root, [data-theme] { --bg: #fff; --ink: #111113; --dim: #55555a; --lav: #111113; --slate: #77777c; --line: rgba(17, 17, 19, 0.2); --card: #fff; --band: #f1f1f2; --panel: #fff; --glass: rgba(255, 255, 255, 0.97); --on: #fff; }
+[data-theme='dark'], .hidden-sky, .night, .scene { --bg: #0c0c0e; --ink: #fff; --dim: #b4b4b9; --lav: #fff; --slate: #96969b; --line: rgba(255, 255, 255, 0.24); --card: #141416; --band: #151517; --panel: #141416; --glass: rgba(12, 12, 14, 0.97); --on: #111113; color: var(--ink); }
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -640,3 +640,7 @@ h2, .plain h1, .shop-page h1, .pdp-info h1 { font-weight: 900; letter-spacing: -
 @media (max-width: 760px) { .backdrop.ready { opacity: 0.6; } .bd-storm.ready { opacity: 1; } .bd-ripples.ready, .bd-moire.ready { opacity: 0.42; } }
 .bd-pulse { -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.15) 25%, #000 60%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.15) 25%, #000 60%); }
 .enter { overflow: clip; }
+/* Long pages only draw the first stretch, so a phone never paints a giant canvas. */
+.backdrop { max-height: 2000px; }
+.bd-drizzle, .bd-smoke { height: min(100%, 1200px); -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.bd-drizzle.ready { opacity: 0.5; }
