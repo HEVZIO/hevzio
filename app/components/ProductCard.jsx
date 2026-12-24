@@ -10,7 +10,7 @@ export function ProductCard({product}) {
   return (
     <article className="card">
       <Link to={to} className="card-link" aria-label={`View ${product.title}`} prefetch="intent">
-        <TiltedCard imageSrc={sel.image} altText={[sel.color, product.title].filter(Boolean).join(' ')} containerHeight="auto" imageHeight="100%" imageWidth="100%" rotateAmplitude={9} scaleOnHover={1.03} showTooltip={false} flipOnClick={false} radius={16} glareColor="#c9b8ff" />
+        <TiltedCard imageSrc={sel.image} altText={[sel.color, product.title].filter(Boolean).join(' ')} containerHeight="auto" imageHeight="100%" imageWidth="100%" rotateAmplitude={9} scaleOnHover={1.03} showTooltip={false} flipOnClick={false} radius={0} glareColor="#ffffff" />
       </Link>
       <div className="meta">
         <div>

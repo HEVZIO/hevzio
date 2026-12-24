@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {CartForm} from '@shopify/hydrogen';
+import {CartForm, Money} from '@shopify/hydrogen';
 import {LOCAL_IMAGES, useBag} from '~/components/Shell.jsx';
 import {isHeld} from '~/lib/drops.js';
 import {useToast} from '~/components/site/ui.jsx';
@@ -26,7 +26,9 @@ export function useProductSelection(product) {
   const otherOpts = options.filter((o) => o.name !== 'Color');
 
   const [color, setColor] = useState(colorOpt?.optionValues[0]?.name);
-  const [picks, setPicks] = useState({});
+  // Something with only one choice is already chosen.
+  const [picks, setPicks] = useState(() => Object.fromEntries(otherOpts.filter((o) => o.optionValues.length === 1).map((o) => [o.name, o.optionValues[0].name])));
+  const [quantity, setQuantity] = useState(1);
 
   const chosen = useMemo(() => {
     const need = {...picks, ...(colorOpt ? {Color: color} : {})};
@@ -41,12 +43,15 @@ export function useProductSelection(product) {
     '';
   const price = chosen?.price ?? product.priceRange.minVariantPrice;
   const missing = otherOpts.find((o) => !picks[o.name]);
+  const before = (chosen ?? variants.find((v) => v.price.amount === price.amount))?.compareAtPrice;
+  const was = before && Number(before.amount) > Number(price.amount) ? before : null;
+  const label = otherOpts.map((o) => picks[o.name]).filter(Boolean).join(' · ');
 
-  return {variants, colorOpt, otherOpts, color, setColor, picks, setPicks, chosen, image, price, missing};
+  return {variants, colorOpt, otherOpts, color, setColor, picks, setPicks, chosen, image, price, missing, was, label, quantity, setQuantity};
 }
 
 /** Shows a spinner while adding, then says whether it worked. */
-function AddButton({fetcher, title}) {
+function AddButton({fetcher, title, children = 'Add to bag'}) {
   const {openBag, stopBag} = useBag();
   const toast = useToast();
   const busy = fetcher.state !== 'idle';
@@ -62,7 +67,7 @@ function AddButton({fetcher, title}) {
   return (
     <button type="submit" className="add" disabled={busy} aria-busy={busy} onClick={openBag}>
       {busy && <span className="spin" aria-hidden="true" />}
-      {busy ? 'Adding…' : 'Add to bag'}
+      {busy ? 'Adding…' : children}
     </button>
   );
 }
@@ -109,12 +114,70 @@ export function BuyControls({product, sel}) {
   );
 }
 
+/** Color, size and how many, laid out large for the product page. `nudge` goes up when someone tries to add too early. */
+export function ProductPicker({product, sel, nudge = 0}) {
+  const {variants, colorOpt, otherOpts, color, setColor, picks, setPicks, missing, quantity, setQuantity} = sel;
+  return (
+    <>
+      {colorOpt && (
+        <div className="pick">
+          <p className="pick-name">Color <b>{color}</b></p>
+          {colorOpt.optionValues.length > 1 && (
+            <div className="swatches" role="group" aria-label={`Color for ${product.title}`}>
+              {colorOpt.optionValues.map(({name}) => (
+                <button key={name} type="button" aria-pressed={color === name} aria-label={name} title={name} className={color === name ? 'on' : ''} style={{'--sw': SWATCHES[name] ?? '#77777c'}} onClick={() => setColor(name)} />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+      {otherOpts.filter((o) => o.optionValues.length > 1).map((o) => {
+        const need = missing?.name === o.name;
+        return (
+          <div key={`${o.name}${need ? nudge : ''}`} className={`pick ${need ? 'need' : ''} ${need && nudge ? 'nudge' : ''}`}>
+            <p className="pick-name" role={need && nudge ? 'alert' : undefined}>{o.name} <b>{picks[o.name] ?? (nudge && need ? `Pick a ${o.name.toLowerCase()} first` : '')}</b></p>
+            <div className="picks" role="group" aria-label={`${o.name} for ${product.title}`}>
+              {o.optionValues.map(({name}) => {
+                const off = !variants.some((v) => v.availableForSale && opt(v, o.name) === name && (!colorOpt || opt(v, 'Color') === color));
+                return <button key={name} type="button" disabled={off} aria-label={off ? `${name}, sold out` : name} aria-pressed={picks[o.name] === name} onClick={() => setPicks((x) => ({...x, [o.name]: name}))}>{name}</button>;
+              })}
+            </div>
+          </div>
+        );
+      })}
+      <div className="pick pick-many">
+        <p className="pick-name" id="many">Quantity</p>
+        <div className="many" role="group" aria-labelledby="many">
+          <button type="button" onClick={() => setQuantity((n) => Math.max(1, n - 1))} disabled={quantity === 1} aria-label="One less">−</button>
+          <span aria-live="polite">{quantity}</span>
+          <button type="button" onClick={() => setQuantity((n) => Math.min(10, n + 1))} disabled={quantity === 10} aria-label="One more">+</button>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** The button itself. Without a size it says so and calls `onMissing` instead of sitting there greyed out. */
+export function AddToBag({product, sel, onMissing, withPrice = false}) {
+  const {chosen, missing, variants, quantity} = sel;
+  if (!variants.some((v) => v.availableForSale)) return <button type="button" className="add" disabled>Sold out</button>;
+  if (missing) return <button type="button" className="add" onClick={onMissing}>Choose a {missing.name.toLowerCase()}</button>;
+  if (!chosen?.availableForSale) return <button type="button" className="add" disabled>{chosen ? 'Sold out' : 'Unavailable'}</button>;
+  const total = {...chosen.price, amount: String(Number(chosen.price.amount) * quantity)};
+  return (
+    <CartForm route="/cart" action={CartForm.ACTIONS.LinesAdd} inputs={{lines: [{merchandiseId: chosen.id, quantity}]}}>
+      {(fetcher) => <AddButton fetcher={fetcher} title={product.title}>Add to bag{withPrice && <> <Money as="span" data={total} /></>}</AddButton>}
+    </CartForm>
+  );
+}
+
 export const PRODUCT_FIELDS = `#graphql
   fragment HevzioProduct on Product {
     id
     title
     handle
     updatedAt
+    description
     descriptionHtml
     featuredImage { url altText }
     images(first: 10) { nodes { url altText } }
@@ -125,6 +188,7 @@ export const PRODUCT_FIELDS = `#graphql
         id
         availableForSale
         price { amount currencyCode }
+        compareAtPrice { amount currencyCode }
         image { url altText }
         selectedOptions { name value }
       }

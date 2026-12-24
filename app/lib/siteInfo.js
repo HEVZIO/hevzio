@@ -4,6 +4,7 @@ export const CONTACT_EMAIL = 'akinjack52@gmail.com';
 // Change this date whenever you edit the questions below.
 export const FAQ_UPDATED = '2026-12-23';
 
+// `product` shows a question on product pages, and `only` keeps it to one product's page.
 // `also` holds other words people might search for.
 export const FAQ = [
   {
@@ -12,12 +13,14 @@ export const FAQ = [
     also: 'size fit sizing',
     a: 'XS to XXL. The After Hours set is sold together, and the size you pick covers both the zip-up and the sweats.',
     product: true,
+    only: 'after-hours-set',
   },
   {
     id: 'separate',
     q: 'Can I buy the zip-up or the sweats on their own?',
     a: 'Not right now. Drop 01 is sold as a set.',
     product: true,
+    only: 'after-hours-set',
   },
   {
     id: 'shipping',
