@@ -119,7 +119,7 @@ export function DropLock({onStep}) {
     const at = new Date(pass.at);
     return (
       <>
-        <Log lines={['> join --line stunna', 'saved. position locked.']} />
+        <Log lines={['> join --line starfault', 'saved. position locked.']} />
         <h1>You’re in line</h1>
         <div className="tm-pass" role="status">
           <div><small>pass</small><b>{pass.email}</b></div>
@@ -148,14 +148,14 @@ export function DropLock({onStep}) {
             {problem}
             {problem === PROBLEMS.busy && <> Or <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Put me in line for the drop')}`}>email us</a> to be added.</>}
           </p>
-          <small>By joining you agree to get emails from Stunna. Unsubscribe any time. <Link to="/policies/privacy-policy">Privacy policy</Link></small>
+          <small>By joining you agree to get emails from Starfault. Unsubscribe any time. <Link to="/policies/privacy-policy">Privacy policy</Link></small>
         </fetcher.Form>
       </>
     );
   }
   return (
     <>
-      <Log lines={running ? ['> connect stunna.line', 'secure channel open.', '> unlock --key'] : ['> connect stunna.line', 'site offline. line is open.']} />
+      <Log lines={running ? ['> connect starfault.line', 'secure channel open.', '> unlock --key'] : ['> connect starfault.line', 'site offline. line is open.']} />
       <h1>Get in line</h1>
       {running ? (
         <div className={`lock-box ${cracked ? 'cracked' : ''}`}>

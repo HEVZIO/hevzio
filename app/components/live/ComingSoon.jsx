@@ -23,7 +23,7 @@ export function ComingSoon({watch = true}) {
         <GlyphRain surge={surge} />
         <Mark className="soon-mark" />
         <section className={`tm ${step}`} aria-label="The line">
-          <div className="tm-bar" aria-hidden="true"><span>stunna://line</span><span>{open ? 'open' : step === 'in' ? 'in line' : step === 'open' ? 'unlocked' : 'locked'}</span></div>
+          <div className="tm-bar" aria-hidden="true"><span>starfault://line</span><span>{open ? 'open' : step === 'in' ? 'in line' : step === 'open' ? 'unlocked' : 'locked'}</span></div>
           <div className="tm-body">
             {open ? (
               <>

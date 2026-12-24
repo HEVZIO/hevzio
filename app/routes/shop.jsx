@@ -8,7 +8,7 @@ import {isHeld} from '~/lib/drops.js';
 import siteStyles from '~/styles/site.css?url';
 
 export const links = () => [{rel: 'stylesheet', href: siteStyles}];
-export const meta = () => [{title: 'Shop | Stunna'}];
+export const meta = () => [{title: 'Shop | Starfault'}];
 
 /**
  * Every product published to this storefront shows here, newest first.
@@ -47,7 +47,7 @@ export default function Shop() {
         </div>
       </section>
       <div className="marquee" aria-hidden="true">
-        <ScrollVelocity texts={['FREE YOUR NIGHT ★ STUNNA ★ OFFLINE ON PURPOSE ★ ']} velocity={50} className="mq" />
+        <ScrollVelocity texts={['FREE YOUR NIGHT ★ STARFAULT ★ OFFLINE ON PURPOSE ★ ']} velocity={50} className="mq" />
       </div>
     </Shell>
   );

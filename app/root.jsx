@@ -105,7 +105,7 @@ export async function loader(args) {
  * @param {Route.LoaderArgs}
  */
 async function loadCriticalData({context}) {
-  // The Stunna page draws its own navigation, so no menu queries are needed here.
+  // The Starfault page draws its own navigation, so no menu queries are needed here.
   return {comingSoon: await closed(context.storefront)};
 }
 
@@ -175,7 +175,7 @@ export default function App() {
       shop={data.shop}
       consent={data.consent}
     >
-      {/* The Stunna page draws its own nav, bag drawer and footer. */}
+      {/* The Starfault page draws its own nav, bag drawer and footer. */}
       {data.comingSoon && !policy ? <ComingSoon /> : <Outlet />}
     </Analytics.Provider>
   );

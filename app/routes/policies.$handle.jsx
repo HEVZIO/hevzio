@@ -4,7 +4,7 @@ import {Shell} from '~/components/Shell.jsx';
 import siteStyles from '~/styles/site.css?url';
 
 export const links = () => [{rel: 'stylesheet', href: siteStyles}];
-export const meta = ({data}) => [{title: data?.policy ? `${data.policy.title} | Stunna` : 'Stunna'}];
+export const meta = ({data}) => [{title: data?.policy ? `${data.policy.title} | Starfault` : 'Starfault'}];
 
 /**
  * The store policies written in Shopify admin (Settings, Policies), e.g. /policies/privacy-policy.

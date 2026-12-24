@@ -19,7 +19,7 @@ self.addEventListener('periodicsync', (e) => {
     if (!open) return box.put('/waiting', new Response('1'));
     if (!(await box.match('/waiting'))) return null;
     await box.delete('/waiting');
-    return self.registration.showNotification('Stunna is open', {body: 'The line is moving. Get in before it sells out.', tag: 'stunna-open', icon: '/img/notify.png', badge: '/img/notify.png'});
+    return self.registration.showNotification('Starfault is open', {body: 'The line is moving. Get in before it sells out.', tag: 'stunna-open', icon: '/img/notify.png', badge: '/img/notify.png'});
   }).catch(() => null));
 });
 `;

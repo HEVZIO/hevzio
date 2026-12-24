@@ -549,8 +549,8 @@ body > main.not-here { max-width: none; margin: 0; }
 /* ---------- one color: black ink on white, built around the wordmark ---------- */
 h1, h2, h3, .logo, .mq, .ch-tag, .night-time, .nh-code, .next-drop strong, .story-body .sign { font-stretch: 125%; text-transform: uppercase; }
 h2, .plain h1, .shop-page h1, .pdp-info h1 { font-weight: 900; letter-spacing: -0.035em; }
-.mark { display: block; aspect-ratio: 2.62; background: currentColor; -webkit-mask: url(/img/stunna.svg) center / contain no-repeat; mask: url(/img/stunna.svg) center / contain no-repeat; }
-.logo .mark { width: 128px; }
+.mark { display: block; aspect-ratio: 2.76; background: currentColor; -webkit-mask: url(/img/starfault.svg) center / contain no-repeat; mask: url(/img/starfault.svg) center / contain no-repeat; }
+.logo .mark { width: 142px; }
 .foot .logo .mark { width: 200px; }
 .nav { border-bottom: 2px solid var(--ink); padding-top: 10px; padding-bottom: 10px; }
 .links a, .menu a, .ch-status, .cta, .add, .pill, .contact-btn { text-transform: uppercase; font-stretch: 112%; font-size: 14px; letter-spacing: 0.01em; }
@@ -558,10 +558,10 @@ h2, .plain h1, .shop-page h1, .pdp-info h1 { font-weight: 900; letter-spacing: -
 
 .front { min-height: 100svh; padding: 96px 0 44px; background: var(--bg); }
 .front-in { width: 100%; max-width: 1680px; display: grid; gap: clamp(20px, 4svh, 48px); }
-.front-mark { position: relative; justify-self: center; width: min(100%, 158svh); aspect-ratio: 2.62; }
+.front-mark { position: relative; justify-self: center; width: min(100%, 166svh); aspect-ratio: 2.76; }
 .front-mark > span:not(.sr) { position: absolute; inset: 0; background: var(--ink); }
-.fm-letters { -webkit-mask: url(/img/stunna-letters.svg) center / contain no-repeat; mask: url(/img/stunna-letters.svg) center / contain no-repeat; animation: ink 1s 0.1s cubic-bezier(0.7, 0, 0.2, 1) both; }
-.fm-star { -webkit-mask: url(/img/stunna-star.svg) center / contain no-repeat; mask: url(/img/stunna-star.svg) center / contain no-repeat; transform-origin: 37% 48%; animation: streak 0.7s 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.fm-letters { -webkit-mask: url(/img/starfault-letters.svg) center / contain no-repeat; mask: url(/img/starfault-letters.svg) center / contain no-repeat; animation: ink 1s 0.1s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.fm-star { -webkit-mask: url(/img/starfault-star.svg) center / contain no-repeat; mask: url(/img/starfault-star.svg) center / contain no-repeat; transform-origin: 29% 59%; animation: streak 0.7s 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes ink { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes streak { from { opacity: 0; transform: translate(46%, -46%) rotate(70deg) scale(0.5); } to { opacity: 1; transform: none; } }
 .front-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px 48px; }
@@ -613,7 +613,7 @@ h2, .plain h1, .shop-page h1, .pdp-info h1 { font-weight: 900; letter-spacing: -
   .belief:hover .star { transform: rotate(72deg) scale(1.15); }
 }
 @media (max-width: 760px) {
-  .logo .mark { width: 112px; }
+  .logo .mark { width: 126px; }
   .front { min-height: 0; padding: 120px 0 48px; }
   .front-in { gap: 44px; }
   .front-in.wrap { padding: 0 14px; }

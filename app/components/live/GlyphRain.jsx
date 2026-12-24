@@ -1,7 +1,7 @@
 import {useRef} from 'react';
 import {useStage} from './useStage.js';
 
-const SET = 'STUNNA★★#%&$@*+=?!<>/\\{}[]01X7ΔΞΛ§¥'.split('');
+const SET = 'STARFAULT★★#%&$@*+=?!<>/\\{}[]01X7ΔΞΛ§¥'.split('');
 const any = () => SET[Math.floor(Math.random() * SET.length)];
 
 /** Code falling behind the terminal. `surge.current` from 0 to 1 speeds it up while the password is being cracked. */

@@ -1,11 +1,11 @@
 import {star} from './shapes.js';
 
-const WORD = ['S', 'T', '★', 'N', 'N', 'A'];
+const WORD = ['S', 'T', '★', 'R', 'F', 'A', 'U', 'L', 'T'];
 const NOISE = '#%&$@+=?!<>/{}01X7ΔΞΛ§¥'.split('');
 const CELL = 74;
-const W = 66;
+const W = 50;
 const MID = 270;
-const FONT = '800 44px "JetBrains Mono", ui-monospace, Menlo, monospace';
+const FONT = '800 40px "JetBrains Mono", ui-monospace, Menlo, monospace';
 
 export function codeBreaker({score, lives, over}) {
   let level = 0;
@@ -22,7 +22,7 @@ export function codeBreaker({score, lives, over}) {
     reels = WORD.map((letter, i) => {
       const cells = Array.from({length: 6}, () => NOISE[Math.floor(Math.random() * NOISE.length)]);
       cells[Math.floor(Math.random() * 6)] = letter;
-      return {cells, y: Math.random() * 6, v: (2.5 + i * 0.22 + level * 0.65) * (i % 2 ? -1 : 1), stopped: false};
+      return {cells, y: Math.random() * 6, v: (2.5 + i * 0.14 + level * 0.65) * (i % 2 ? -1 : 1), stopped: false};
     });
   };
   deal();
@@ -66,7 +66,7 @@ export function codeBreaker({score, lives, over}) {
       });
     },
     draw(g) {
-      const x0 = 240 - (W * 6) / 2;
+      const x0 = 240 - (W * WORD.length) / 2;
       g.textAlign = 'center';
       g.textBaseline = 'middle';
       g.fillStyle = 'rgba(255,255,255,.55)';
@@ -77,14 +77,14 @@ export function codeBreaker({score, lives, over}) {
           star(g, x, y, 22 * k);
           g.fill();
         } else {
-          g.font = FONT.replace('44px', `${44 * k}px`);
+          g.font = FONT.replace('40px', `${40 * k}px`);
           g.fillText(c, x, y + 3 * k);
         }
       };
       WORD.forEach((c, i) => {
         g.fillStyle = i < at ? '#fff' : i === at ? '#fff' : 'rgba(255,255,255,.3)';
         glyph(c, x0 + W * i + W / 2, 98, 0.62);
-        if (i === at) g.fillRect(x0 + W * i + 15, 120, W - 30, 3);
+        if (i === at) g.fillRect(x0 + W * i + 10, 120, W - 20, 3);
       });
       g.save();
       g.beginPath();
@@ -104,8 +104,8 @@ export function codeBreaker({score, lives, over}) {
       g.restore();
       g.lineWidth = 3;
       g.strokeStyle = 'rgba(255,255,255,.3)';
-      g.strokeRect(x0 - 6, MID - CELL / 2, W * 6 + 12, CELL);
-      if (at < 6) {
+      g.strokeRect(x0 - 6, MID - CELL / 2, W * WORD.length + 12, CELL);
+      if (at < WORD.length) {
         g.strokeStyle = '#fff';
         g.lineWidth = 5;
         const shake = flash ? Math.sin(flash * 90) * 6 : 0;

@@ -5,7 +5,7 @@ body > main.soon { margin: 0; padding: 0; max-width: none; }
 .soon *, .arc * { box-sizing: border-box; }
 .soon-top { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(22px, 4vh, 44px); padding: 34px 16px 74px; overflow: hidden; }
 .soon-rain { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0.55; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-.mark.soon-mark { display: block; width: clamp(210px, 30vw, 400px); aspect-ratio: 2.62; background: #fff; -webkit-mask: url(/img/stunna.svg) center / contain no-repeat; mask: url(/img/stunna.svg) center / contain no-repeat; }
+.mark.soon-mark { display: block; width: clamp(230px, 32vw, 430px); aspect-ratio: 2.76; background: #fff; -webkit-mask: url(/img/starfault.svg) center / contain no-repeat; mask: url(/img/starfault.svg) center / contain no-repeat; }
 .soon h1, .soon h2, .soon h3, .arc h3 { margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.03em; line-height: 1; }
 .soon a { color: #fff; }
 .soon :is(button, input, a):focus-visible, .arc button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

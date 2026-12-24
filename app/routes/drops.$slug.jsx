@@ -9,7 +9,7 @@ import {DROPS, OPEN_DROP, isOut} from '~/lib/drops.js';
 import siteStyles from '~/styles/site.css?url';
 
 export const links = () => [{rel: 'stylesheet', href: siteStyles}];
-export const meta = ({data}) => [{title: data?.drop ? `${data.drop.name} | Stunna` : 'Stunna'}];
+export const meta = ({data}) => [{title: data?.drop ? `${data.drop.name} | Starfault` : 'Starfault'}];
 
 /**
  * One drop, e.g. /drops/3-am. Its products come from the handles in app/lib/drops.js.

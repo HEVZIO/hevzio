@@ -39,8 +39,8 @@ export function useOpening(active) {
         const {open: now} = await (await fetch('/status')).json();
         if (!now || gone) return;
         setOpen(true);
-        document.title = '★ Stunna is open';
-        if (wanted() && Notification?.permission === 'granted') await show('Stunna is open', 'The line is moving. Get in before it sells out.', 'stunna-open');
+        document.title = '★ Starfault is open';
+        if (wanted() && Notification?.permission === 'granted') await show('Starfault is open', 'The line is moving. Get in before it sells out.', 'stunna-open');
       } catch {
         // Offline for a moment. The next check tries again.
       }

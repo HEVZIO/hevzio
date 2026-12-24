@@ -13,11 +13,11 @@ import siteStyles from '~/styles/site.css?url';
 export const links = () => [{rel: 'stylesheet', href: siteStyles}];
 
 export const meta = () => [
-  {title: 'Stunna | Offline on purpose'},
+  {title: 'Starfault | Offline on purpose'},
   {
     name: 'description',
     content:
-      'Stunna is a streetwear label for the hours after midnight. Cloud-wash dyes, quiet star prints and pieces made for the night.',
+      'Starfault is a streetwear label for the hours after midnight. Cloud-wash dyes, quiet star prints and pieces made for the night.',
   },
 ];
 
@@ -45,7 +45,7 @@ export default function Home() {
         <Backdrop kind="storm" />
         <div className="wrap front-in">
           <h1 className="front-mark">
-            <span className="sr">Stunna</span>
+            <span className="sr">Starfault</span>
             <span className="fm-letters" aria-hidden="true" />
             <span className="fm-star" aria-hidden="true" />
           </h1>
@@ -62,7 +62,7 @@ export default function Home() {
       </section>
 
       <div className="marquee" aria-hidden="true">
-        <ScrollVelocity texts={['OFFLINE ON PURPOSE ★ STUNNA ★ AFTER HOURS ★ ', 'NIGHT-SKY DYED ★ QUIET STARS ★ EST 2026 ★ ']} velocity={60} className="mq" />
+        <ScrollVelocity texts={['OFFLINE ON PURPOSE ★ STARFAULT ★ AFTER HOURS ★ ', 'NIGHT-SKY DYED ★ QUIET STARS ★ EST 2026 ★ ']} velocity={60} className="mq" />
       </div>
 
       <section className="story backed" id="story">
@@ -72,7 +72,7 @@ export default function Home() {
             <h2>Born at 2:47 AM.</h2>
           </div>
           <div className="story-body">
-            <p>Stunna started the way most good ideas do: way too late at night, with a phone face-down on the table and nothing but a sketchbook and a half-finished playlist.</p>
+            <p>Starfault started the way most good ideas do: way too late at night, with a phone face-down on the table and nothing but a sketchbook and a half-finished playlist.</p>
             <p>We grew up on flip phones, burned CDs and long rides home under orange streetlights. Those nights felt bigger than the days. Nobody was watching, nobody was posting, and everything felt possible.</p>
             <p>So we started making clothes that feel like that. Pieces dyed like a cloudy sky, printed with stars you only catch up close, and cut heavy enough to live in. Clothes for being somewhere, not for being seen.</p>
             <p className="sign">Offline on purpose.</p>
@@ -102,7 +102,7 @@ export default function Home() {
         <Backdrop kind="contour" />
         <div className="wrap">
           <h2>The drops</h2>
-          <p className="note">Every Stunna collection is a chapter, named after a feeling from the night.</p>
+          <p className="note">Every Starfault collection is a chapter, named after a feeling from the night.</p>
           <div className="chapter-list">
             {DROPS.map((d) => <DropCard key={d.slug} drop={d} />)}
           </div>

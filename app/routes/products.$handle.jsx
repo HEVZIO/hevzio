@@ -12,7 +12,7 @@ import siteStyles from '~/styles/site.css?url';
 
 export const links = () => [{rel: 'stylesheet', href: siteStyles}];
 export const meta = ({data}) => [
-  {title: data?.product ? `${data.product.title} | Stunna` : 'Stunna'},
+  {title: data?.product ? `${data.product.title} | Starfault` : 'Starfault'},
 ];
 
 /**
@@ -76,7 +76,7 @@ export default function ProductPage() {
         </div>
       </section>
       <div className="marquee" aria-hidden="true">
-        <ScrollVelocity texts={['FREE YOUR NIGHT ★ STUNNA ★ OFFLINE ON PURPOSE ★ ']} velocity={50} className="mq" />
+        <ScrollVelocity texts={['FREE YOUR NIGHT ★ STARFAULT ★ OFFLINE ON PURPOSE ★ ']} velocity={50} className="mq" />
       </div>
     </Shell>
   );

@@ -119,7 +119,7 @@ export function Shell({children}) {
               <Link to="/policies/privacy-policy">Privacy</Link>
               <button type="button" onClick={openCookieSettings}>Cookies</button>
             </nav>
-            <p>© {new Date().getFullYear()} Stunna. Offline on purpose.</p>
+            <p>© {new Date().getFullYear()} Starfault. Offline on purpose.</p>
           </div>
         </footer>
 
