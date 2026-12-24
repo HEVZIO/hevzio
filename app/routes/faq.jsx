@@ -1,5 +1,6 @@
 import {useEffect} from 'react';
 import {Link, useLocation} from 'react-router';
+import {Backdrop} from '~/components/live/Backdrop.jsx';
 import {Shell} from '~/components/Shell.jsx';
 import {FaqList} from '~/components/site/ui.jsx';
 import {FAQ, FAQ_UPDATED, longDate} from '~/lib/siteInfo.js';
@@ -18,7 +19,8 @@ export default function Faq() {
   }, [hash]);
   return (
     <Shell>
-      <section className="shop-page plain">
+      <section className="shop-page plain backed">
+        <Backdrop kind="rays" />
         <div className="wrap narrow">
           <h1>Questions</h1>
           <p className="updated">Last updated <time dateTime={FAQ_UPDATED}>{longDate(FAQ_UPDATED)}</time></p>

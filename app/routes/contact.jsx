@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {Link} from 'react-router';
+import {Backdrop} from '~/components/live/Backdrop.jsx';
 import {Shell} from '~/components/Shell.jsx';
 import {CopyButton} from '~/components/site/ui.jsx';
 import {CONTACT_EMAIL} from '~/lib/siteInfo.js';
@@ -31,7 +32,8 @@ export default function Contact() {
   };
   return (
     <Shell>
-      <section className="shop-page plain">
+      <section className="shop-page plain backed">
+        <Backdrop kind="ripples" />
         <div className="wrap narrow">
           <h1>Contact</h1>
           <p className="note">Question about a size or an order? Check the <Link to="/faq">common questions</Link>, or write to us.</p>

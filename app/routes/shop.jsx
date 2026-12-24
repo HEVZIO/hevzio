@@ -1,5 +1,6 @@
 import {useLoaderData} from 'react-router';
 import ScrollVelocity from '~/components/rb/ScrollVelocity.jsx';
+import {Backdrop} from '~/components/live/Backdrop.jsx';
 import {Shell} from '~/components/Shell.jsx';
 import {ProductCard} from '~/components/ProductCard.jsx';
 import {PRODUCT_FIELDS} from '~/components/ProductBuy.jsx';
@@ -29,7 +30,8 @@ export default function Shop() {
   const {products} = useLoaderData();
   return (
     <Shell>
-      <section className="shop shop-page">
+      <section className="shop shop-page backed">
+        <Backdrop kind="chrome" />
         <div className="wrap">
           <div className="head">
             <h1>The shop</h1>

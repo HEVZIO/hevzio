@@ -1,5 +1,5 @@
 :root, [data-theme] { --bg: #fff; --ink: #111113; --dim: #55555a; --lav: #111113; --slate: #77777c; --line: rgba(17, 17, 19, 0.2); --card: #fff; --band: #f1f1f2; --panel: #fff; --glass: #fff; --on: #fff; }
-[data-theme='dark'], .stones, .hidden-sky, .night, .scene { --bg: #0c0c0e; --ink: #fff; --dim: #b4b4b9; --lav: #fff; --slate: #96969b; --line: rgba(255, 255, 255, 0.24); --card: #141416; --band: #151517; --panel: #141416; --glass: #0c0c0e; --on: #111113; color: var(--ink); }
+[data-theme='dark'], .hidden-sky, .night, .scene { --bg: #0c0c0e; --ink: #fff; --dim: #b4b4b9; --lav: #fff; --slate: #96969b; --line: rgba(255, 255, 255, 0.24); --card: #141416; --band: #151517; --panel: #141416; --glass: #0c0c0e; --on: #111113; color: var(--ink); }
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -232,8 +232,6 @@ img { border-radius: 0; }
 .nclock.after i { background: var(--lav); opacity: 1; box-shadow: 0 0 12px 2px rgba(140, 140, 145, 0.8); }
 @media (max-width: 380px) { .nclock { display: none; } .bag { margin-left: auto; } }
 
-.stones { position: relative; background: radial-gradient(ellipse at 50% 42%, #14121f, var(--bg) 72%); }
-.stones-canvas { display: block; width: 100%; height: clamp(300px, 40vw, 520px); touch-action: pan-y; cursor: crosshair; }
 
 .hidden-sky { --x: 50%; --y: 50%; --r: clamp(170px, 26vw, 380px); position: relative; min-height: min(78vh, 720px); overflow: hidden; display: grid; place-items: center; background: #050409; border-block: 1px solid var(--line); touch-action: pan-y; }
 .hs-beam { position: absolute; inset: 0; background: radial-gradient(circle var(--r) at var(--x) var(--y), rgba(196, 190, 240, 0.20), rgba(150, 140, 215, 0.13) 38%, rgba(172, 160, 230, 0.15) 58%, rgba(80, 66, 130, 0.05) 80%, transparent); filter: blur(6px); }
@@ -360,7 +358,7 @@ a.chapter:hover .ch-arrow, a.chapter.awake .ch-arrow { transform: translateX(6px
 .bars i:nth-child(4) { height: 100%; }
 
 html { color-scheme: light; scroll-padding-top: 100px; }
-[data-theme='dark'], .stones, .hidden-sky, .night, .scene { color-scheme: dark; }
+[data-theme='dark'], .hidden-sky, .night, .scene { color-scheme: dark; }
 
 /* ---------- shared bits ---------- */
 main:focus { outline: none; }
@@ -535,7 +533,7 @@ body > main.not-here { max-width: none; margin: 0; }
 @media print {
   :root, [data-theme] { --bg: #fff !important; --ink: #000 !important; --dim: #333 !important; --lav: #000 !important; --line: #bbb !important; --card: #fff !important; --band: #fff !important; }
   body { background: #fff; font-size: 11pt; }
-  .nav, .menu, .skip, .bars-top, .drawer, .scrim, .toasts, .cookies, .to-top, .marquee, .stones, .hidden-sky, .night, .scene, .sky, .enter, .next-drop, .back, .thumbs, .pdp-tools, .search-form, .contact-form, .mail-row .copy, .hero .ctas, .add, .ch-arrow, .art, .foot nav, canvas { display: none !important; }
+  .nav, .menu, .skip, .bars-top, .drawer, .scrim, .toasts, .cookies, .to-top, .marquee, .hidden-sky, .night, .scene, .sky, .enter, .next-drop, .back, .thumbs, .pdp-tools, .search-form, .contact-form, .mail-row .copy, .hero .ctas, .add, .ch-arrow, .art, .foot nav, canvas { display: none !important; }
   .hero, .hero-full, .plain, .story, .beliefs, .chapters, .pdp, .shop, .drop-head, .drop-goods { min-height: 0; padding: 12pt 0; background: none; }
   .hero-full, .hero-full * { color: #000 !important; text-shadow: none !important; }
   .word { font-size: 40pt !important; }
@@ -593,8 +591,7 @@ h2, .plain h1, .shop-page h1, .pdp-info h1 { font-weight: 900; letter-spacing: -
 .next-drop { background: none; border-top: 2px solid var(--ink); }
 
 /* The night scenes keep their realism, printed in black and white. */
-.stones, .hidden-sky, .night, .scene, .not-here, .soon { filter: grayscale(1) contrast(1.12); }
-.stones { background: #0c0c0e; }
+.hidden-sky, .night, .scene, .not-here, .soon { filter: grayscale(1) contrast(1.12); }
 .scene-note, .static-words { color: #d8d8da; }
 .night-row { color: #e4e4e6; }
 .bag .bag-body { fill: transparent; }
@@ -626,3 +623,20 @@ h2, .plain h1, .shop-page h1, .pdp-info h1 { font-weight: 900; letter-spacing: -
 .enter-badge { position: relative; }
 .enter-badge::after { content: ''; position: absolute; inset: 27%; background: var(--ink); -webkit-mask: url(/img/star.svg) center / contain no-repeat; mask: url(/img/star.svg) center / contain no-repeat; }
 .enter-in > div:last-child { flex: 1 1 480px; }
+
+/* ---------- abstract light behind the white sections (see live/Backdrop.jsx) ---------- */
+.backed { position: relative; isolation: isolate; --dim: #3a3a3e; }
+[data-theme='dark'] .backed { --dim: #d2d2d6; }
+.backdrop { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.9s; }
+.backdrop.ready { opacity: 1; }
+/* Each one thins out where the reading happens. */
+.bd-blinds { -webkit-mask-image: linear-gradient(90deg, #000, rgba(0, 0, 0, 0.55)); mask-image: linear-gradient(90deg, #000, rgba(0, 0, 0, 0.55)); }
+.bd-rays, .bd-ripples, .bd-moire, .bd-chrome, .bd-caustic, .bd-shards, .bd-drizzle { -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35), #000 75%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35), #000 75%); }
+.bd-trails { -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25), #000 65%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25), #000 65%); }
+.bd-signal { -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
+.faq-list, .contact-form, .policy { position: relative; }
+.chapters .note { width: fit-content; background: var(--bg); box-shadow: 0 0 0 5px var(--bg); }
+.shop-page .note, .drop-body { color: var(--ink); }
+@media (max-width: 760px) { .backdrop.ready { opacity: 0.6; } .bd-storm.ready { opacity: 1; } .bd-ripples.ready, .bd-moire.ready { opacity: 0.42; } }
+.bd-pulse { -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.15) 25%, #000 60%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.15) 25%, #000 60%); }
+.enter { overflow: clip; }

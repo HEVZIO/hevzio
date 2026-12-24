@@ -1,4 +1,5 @@
 import {useLoaderData} from 'react-router';
+import {Backdrop} from '~/components/live/Backdrop.jsx';
 import {Shell} from '~/components/Shell.jsx';
 import siteStyles from '~/styles/site.css?url';
 
@@ -20,7 +21,8 @@ export default function PolicyPage() {
   const {policy} = useLoaderData();
   return (
     <Shell>
-      <section className="shop-page plain">
+      <section className="shop-page plain backed">
+        <Backdrop kind="drizzle" />
         <div className="wrap narrow">
           <h1>{policy.title}</h1>
           <div className="policy" dangerouslySetInnerHTML={{__html: policy.body}} />

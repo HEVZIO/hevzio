@@ -2,7 +2,7 @@ import {Link} from 'react-router';
 import ScrollVelocity from '~/components/rb/ScrollVelocity.jsx';
 import CircularText from '~/components/rb/CircularText.jsx';
 import Magnet from '~/components/rb/Magnet.jsx';
-import {StoneWord} from '~/components/live/StoneWord.jsx';
+import {Backdrop} from '~/components/live/Backdrop.jsx';
 import {HiddenSky} from '~/components/live/HiddenSky.jsx';
 import {NightCity} from '~/components/live/NightCity.jsx';
 import {DropCard} from '~/components/DropCard.jsx';
@@ -41,7 +41,8 @@ const BELIEFS = [
 export default function Home() {
   return (
     <Shell>
-      <section className="hero front" id="top">
+      <section className="hero front backed" id="top">
+        <Backdrop kind="storm" />
         <div className="wrap front-in">
           <h1 className="front-mark">
             <span className="sr">Stunna</span>
@@ -64,9 +65,8 @@ export default function Home() {
         <ScrollVelocity texts={['OFFLINE ON PURPOSE ★ STUNNA ★ AFTER HOURS ★ ', 'NIGHT-SKY DYED ★ QUIET STARS ★ EST 2026 ★ ']} velocity={60} className="mq" />
       </div>
 
-      <StoneWord />
-
-      <section className="story" id="story">
+      <section className="story backed" id="story">
+        <Backdrop kind="blinds" />
         <div className="wrap story-grid">
           <div>
             <h2>Born at 2:47 AM.</h2>
@@ -82,7 +82,8 @@ export default function Home() {
 
       <HiddenSky />
 
-      <section className="beliefs">
+      <section className="beliefs backed">
+        <Backdrop kind="halftone" />
         <div className="wrap">
           <h2>What we stand for</h2>
           <div className="belief-grid">
@@ -97,7 +98,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="chapters" id="chapters">
+      <section className="chapters backed" id="chapters">
+        <Backdrop kind="contour" />
         <div className="wrap">
           <h2>The drops</h2>
           <p className="note">Every Stunna collection is a chapter, named after a feeling from the night.</p>
@@ -109,7 +111,8 @@ export default function Home() {
 
       <NightCity />
 
-      <section className="enter">
+      <section className="enter backed">
+        <Backdrop kind="trails" />
         <div className="wrap enter-in">
           <div className="enter-badge" aria-hidden="true">
             <CircularText text="AFTER ★ HOURS ★ DROP ★ 01 ★ " size={170} fontSize={14} spinDuration={20} onHover="speedUp" color="currentColor" />

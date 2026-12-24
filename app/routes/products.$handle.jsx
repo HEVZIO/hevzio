@@ -3,6 +3,7 @@ import {Link, useLoaderData} from 'react-router';
 import {Money} from '@shopify/hydrogen';
 import TiltedCard from '~/components/rb/TiltedCard.jsx';
 import ScrollVelocity from '~/components/rb/ScrollVelocity.jsx';
+import {Backdrop} from '~/components/live/Backdrop.jsx';
 import {Shell} from '~/components/Shell.jsx';
 import {CopyButton, FaqList} from '~/components/site/ui.jsx';
 import {FAQ, longDate} from '~/lib/siteInfo.js';
@@ -36,7 +37,8 @@ export default function ProductPage() {
 
   return (
     <Shell>
-      <section className="pdp">
+      <section className="pdp backed">
+        <Backdrop kind="smoke" />
         <div className="wrap">
           <Link to="/shop" className="back">← Back to shop</Link>
           <div className="pdp-grid">

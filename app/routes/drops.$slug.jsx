@@ -1,4 +1,5 @@
 import {Link, useLoaderData} from 'react-router';
+import {Backdrop} from '~/components/live/Backdrop.jsx';
 import {Shell} from '~/components/Shell.jsx';
 import {ProductCard} from '~/components/ProductCard.jsx';
 import {PRODUCT_FIELDS} from '~/components/ProductBuy.jsx';
@@ -37,6 +38,8 @@ export default function DropPage() {
   return (
     <Shell>
       <article className="drop-page" key={drop.slug} style={{'--glow': drop.glow}}>
+        <div className="backed drop-top">
+        <Backdrop kind="caustic" />
         <header className="wrap drop-head">
           <Link to="/#chapters" className="back">← All drops</Link>
           <p className="ch-tag">{drop.tag}</p>
@@ -44,11 +47,14 @@ export default function DropPage() {
           <p className="drop-body">{drop.body}</p>
           <span className="ch-status">{drop.status}</span>
         </header>
+        </div>
 
         {drop.art === 'clock' && <AlarmScene />}
         {drop.art === 'signal' && <StaticScene />}
 
-        <section className="wrap drop-goods">
+        <section className="backed">
+        <Backdrop kind="shards" />
+        <div className="wrap drop-goods">
           {products.length > 0 ? (
             <>
               <h2>In this drop</h2>
@@ -60,9 +66,11 @@ export default function DropPage() {
               <p className="note">{!isOut(drop) && 'Nothing to buy here yet. '}{OPEN_DROP && <><Link to="/shop">See what is out now</Link>.</>}</p>
             </>
           )}
+        </div>
         </section>
 
-        <Link to={`/drops/${next.slug}`} prefetch="intent" className="next-drop" style={{'--glow': next.glow}}>
+        <Link to={`/drops/${next.slug}`} prefetch="intent" className="next-drop backed" style={{'--glow': next.glow}}>
+          <Backdrop kind="pulse" />
           <span className="wrap">
             <span className="next-label">Next: {next.tag}</span>
             <strong>{next.name}</strong>

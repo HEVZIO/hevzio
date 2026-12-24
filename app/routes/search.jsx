@@ -1,4 +1,5 @@
 import {Form, useLoaderData, useNavigation} from 'react-router';
+import {Backdrop} from '~/components/live/Backdrop.jsx';
 import {Shell} from '~/components/Shell.jsx';
 import {SearchResults} from '~/components/site/Search.jsx';
 import {DROPS, isHeld} from '~/lib/drops.js';
@@ -38,7 +39,8 @@ export default function SearchPage() {
   const busy = useNavigation().state !== 'idle';
   return (
     <Shell>
-      <section className="shop-page plain">
+      <section className="shop-page plain backed">
+        <Backdrop kind="moire" />
         <div className="wrap">
           <h1>Search</h1>
           <Form className="search-form" role="search">

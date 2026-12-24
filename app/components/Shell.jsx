@@ -2,6 +2,7 @@ import {createContext, Suspense, useCallback, useContext, useEffect, useRef, use
 import {Await, Link, useFetcher, useLocation, useRouteLoaderData} from 'react-router';
 import {CartForm, Money} from '@shopify/hydrogen';
 import ClickSpark from '~/components/rb/ClickSpark.jsx';
+import {Backdrop} from '~/components/live/Backdrop.jsx';
 import {BagButton} from '~/components/live/BagButton.jsx';
 import {NightClock} from '~/components/live/NightClock.jsx';
 import {CookieBanner, openCookieSettings} from '~/components/site/CookieBanner.jsx';
@@ -108,7 +109,8 @@ export function Shell({children}) {
 
         <main id="main" tabIndex={-1}>{children}</main>
 
-        <footer className="foot">
+        <footer className="foot backed">
+          <Backdrop kind="signal" />
           <div className="wrap fgrid">
             <Link to="/" className="logo"><Mark /></Link>
             <nav aria-label="Footer">
