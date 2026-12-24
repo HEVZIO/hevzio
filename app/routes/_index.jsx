@@ -17,7 +17,7 @@ export const meta = () => [
   {
     name: 'description',
     content:
-      'Starfault is a new streetwear label. First up is Drop 01, After Hours: a zip-up and sweats sold as a set.',
+      'Starfault is a new streetwear label. First up is Drop 01, After Hours: hoodies, zip-ups, sweats and more.',
   },
 ];
 
@@ -29,7 +29,7 @@ const HOW = [
   },
   {
     title: 'One big graphic',
-    body: 'Then the rest stays plain. The zip-up has the script and the cross. The sweats have script down one leg, and that’s it.',
+    body: 'Then the rest stays plain. If the graphic is good, it doesn’t need ten other things around it.',
   },
   {
     title: 'You get me',
@@ -49,7 +49,7 @@ export default function Home() {
             <span className="fm-star" aria-hidden="true" />
           </h1>
           <div className="front-row">
-            <p className="lede">Streetwear I design myself and put out in small drops. The first one is a zip-up and sweats called After Hours.</p>
+            <p className="lede">Streetwear I design myself and put out in small drops. The first one is called After Hours.</p>
             <div className="ctas">
               <Magnet padding={50} magnetStrength={4}>
                 <Link to="/shop" className="cta">Enter the shop</Link>
@@ -61,7 +61,7 @@ export default function Home() {
       </section>
 
       <div className="marquee" aria-hidden="true">
-        <ScrollVelocity texts={['STARFAULT ★ DROP 01 ★ AFTER HOURS ★ ', 'ZIP-UP AND SWEATS ★ SOLD AS A SET ★ EST 2026 ★ ']} velocity={60} className="mq" />
+        <ScrollVelocity texts={['STARFAULT ★ DROP 01 ★ AFTER HOURS ★ ', 'HOODIES ★ ZIP-UPS ★ SWEATS ★ EST 2026 ★ ']} velocity={60} className="mq" />
       </div>
 
       <section className="story backed" id="story">
@@ -73,7 +73,6 @@ export default function Home() {
           <div className="story-body">
             <p>When I started this brand it had a different name and a completely different look. Quiet, earthy, minimal. It was fine. It also looked like everybody else, and nothing like what I wear.</p>
             <p>So I scrapped it and went back to what I actually like: script lettering, crosses, stars, graphics you can see from across the street.</p>
-            <p>The first piece was going to be a hoodie with a skeleton hand holding a cracked disco ball. I still like that one. But I kept coming back to a zip-up with a cross on the chest, and once I drew the sweats to go with it, that became the drop.</p>
             <p>I’m new at this and starting from zero. If you’re reading this now, you’re early.</p>
           </div>
         </div>
@@ -118,7 +117,7 @@ export default function Home() {
           </div>
           <div>
             <h2>{OPEN_DROP ? 'Drop 01 is out.' : 'Drop 01 is next.'}</h2>
-            <p>The After Hours zip-up and sweats, sold together.{!OPEN_DROP && ' You can’t buy it yet, but you can look at it.'}</p>
+            <p>Hoodies, zip-ups, sweats and more.{!OPEN_DROP && ' You can’t buy any of it yet.'}</p>
             <Magnet padding={50} magnetStrength={3}>
               <Link to={OPEN_DROP ? '/shop' : '/drops/after-hours'} className="cta">{OPEN_DROP ? 'Shop After Hours' : 'See the drop'}</Link>
             </Magnet>

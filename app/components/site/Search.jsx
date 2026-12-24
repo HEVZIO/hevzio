@@ -79,7 +79,7 @@ export function SearchPanel({open, onClose}) {
       </form>
       <div className="search-body" aria-live="polite">
         {term.length < 2 ? (
-          <p className="note">Try “zip-up”, “sizes” or “shipping”.</p>
+          <p className="note">Try “After Hours”, “tracking” or “shipping”.</p>
         ) : found ? (
           <SearchResults found={found} onPick={onClose} />
         ) : (

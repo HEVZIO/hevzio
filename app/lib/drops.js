@@ -13,7 +13,7 @@ export const DROPS = [
     status: 'Coming soon',
     art: 'moon',
     glow: '201, 184, 255',
-    products: ['after-hours-set'],
+    products: [],
     body: 'Hoodies, zip-ups, sweats and other pieces built around the After Hours script. Some are loud, some are plain, and they all go together.',
   },
   {
