@@ -3,6 +3,7 @@ import {Mark} from '~/components/site/Mark.jsx';
 import {Arcade} from '~/components/games/Arcade.jsx';
 import {DropLock} from './DropLock.jsx';
 import {GlyphRain} from './GlyphRain.jsx';
+import {LineCount} from './LineCount.jsx';
 import {useOpening} from './notify.jsx';
 
 /**
@@ -12,7 +13,7 @@ import {useOpening} from './notify.jsx';
 export function ComingSoon({watch = true}) {
   const surge = useRef(0);
   const [step, setStep] = useState('locked');
-  const open = useOpening(watch);
+  const {open, line} = useOpening(watch);
   const heard = (next) => {
     surge.current = next === 'cracking' ? 1 : next === 'typing' ? 0.45 : 0;
     setStep(next);
@@ -33,6 +34,7 @@ export function ComingSoon({watch = true}) {
               </>
             ) : <DropLock onStep={heard} />}
           </div>
+          {!open && <LineCount count={line} />}
         </section>
         <a className="soon-down" href="#games">Play while you wait</a>
       </div>

@@ -49,6 +49,12 @@ body > main.soon { margin: 0; padding: 0; max-width: none; }
 .tm-pass b { font-size: 18px; overflow-wrap: anywhere; }
 .tm-link { min-height: 44px; margin-top: 8px; padding: 0; border: 0; background: none; color: #a8a8ad; font: 15px Archivo, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
+/* how many people are in line */
+.tm-count { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 10px clamp(18px, 4vw, 32px); border-top: 2px solid #fff; font: 700 16px/1.4 var(--mono); }
+.tm-count b { display: flex; gap: 4px; }
+.tm-count i { display: grid; place-items: center; width: 34px; height: 44px; background: #fff; color: #0c0c0e; font: 700 26px/1 var(--mono); }
+.tm-count-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* notifications */
 .ntf { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 22px; padding: 16px 18px; border: 2px solid rgba(255, 255, 255, 0.45); }
 .ntf p { margin: 2px 0 0; font-size: 15px; color: #d6d6da; }

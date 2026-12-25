@@ -26,18 +26,22 @@ async function show(title, body, tag) {
 }
 
 /**
- * Watches the site's switch while someone waits. `open` turns true the moment it opens, and if they turned
+ * Watches the line while someone waits. `line` is how many people are in it, or null while that isn't known.
+ * When `active`, it also watches the site's switch: `open` turns true the moment it opens, and if they turned
  * notifications on they get one, even while they are in another tab or app.
  */
 export function useOpening(active) {
   const [open, setOpen] = useState(false);
+  const [line, setLine] = useState(null);
   useEffect(() => {
-    if (!active || open) return undefined;
+    if (open) return undefined;
     let gone = false;
     const ask = async () => {
       try {
-        const {open: now} = await (await fetch('/status')).json();
-        if (!now || gone) return;
+        const {open: now, line: count} = await (await fetch('/status')).json();
+        if (gone) return;
+        if (Number.isInteger(count)) setLine(count);
+        if (!now || !active) return;
         setOpen(true);
         document.title = '★ Starfault is open';
         if (wanted() && Notification?.permission === 'granted') await show('Starfault is open', 'The line is moving. Get in before it sells out.', 'stunna-open');
@@ -45,6 +49,7 @@ export function useOpening(active) {
         // Offline for a moment. The next check tries again.
       }
     };
+    ask();
     const id = setInterval(ask, 20000);
     const back = () => !document.hidden && ask();
     document.addEventListener('visibilitychange', back);
@@ -54,7 +59,7 @@ export function useOpening(active) {
       document.removeEventListener('visibilitychange', back);
     };
   }, [active, open]);
-  return open;
+  return {open, line};
 }
 
 /** The on and off switch for notifications. Turning it on sends one straight away, so people see that it works. */
