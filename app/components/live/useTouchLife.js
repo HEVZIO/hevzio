@@ -4,7 +4,7 @@ import {useEffect} from 'react';
  * Keeps the visuals alive under a finger.
  * Once a phone starts scrolling, the browser stops sending pointer events, so the scenes go quiet.
  * Touch events keep coming, so those are passed on as pointer moves. Scrolling also wakes
- * whichever drop card is nearest the middle of the screen, since phones have no hover.
+ * whichever card is nearest the middle of the screen, since phones have no hover.
  */
 export function useTouchLife() {
   useEffect(() => {
@@ -32,7 +32,7 @@ export function useTouchLife() {
       let best = null;
       let bestGap = innerHeight * 0.3;
       if (matchMedia('(hover: none)').matches) {
-        for (const card of document.querySelectorAll('a.chapter')) {
+        for (const card of document.querySelectorAll('a.chapter, .belief')) {
           const box = card.getBoundingClientRect();
           const gap = Math.abs(box.top + box.height / 2 - innerHeight / 2);
           if (gap < bestGap) [best, bestGap] = [card, gap];

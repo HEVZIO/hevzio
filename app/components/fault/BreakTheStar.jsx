@@ -123,11 +123,19 @@ export function BreakTheStar() {
     const lost = (e) => {
       e.preventDefault();
       cancelAnimationFrame(raf);
+      raf = 0;
+      it.current?.destroy();
       it.current = null;
-      setMode('plain');
+      setMode('loading');
+    };
+    // Phones take graphics memory back when another app is opened. Build the star again once it is returned.
+    const found = () => {
+      begun = false;
+      begin();
     };
     const el = canvas.current;
     el.addEventListener('webglcontextlost', lost);
+    el.addEventListener('webglcontextrestored', found);
     return () => {
       gone = true;
       cancelAnimationFrame(raf);
@@ -137,6 +145,7 @@ export function BreakTheStar() {
       fit.disconnect();
       document.removeEventListener('visibilitychange', run);
       el.removeEventListener('webglcontextlost', lost);
+      el.removeEventListener('webglcontextrestored', found);
       it.current?.destroy();
       it.current = null;
       sound.current?.close();

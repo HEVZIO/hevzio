@@ -19,11 +19,14 @@ const flake = (rgb, blur) =>
     }
   });
 
+// The flakes already in the air, so a phone changing height mid-scroll doesn't start the snow over.
+let kept = null;
+
 function setup(w, h, s) {
   const make = (rgb) => [0, 0, 0, 1].map((blur) => flake(rgb, blur));
   const white = make('255, 255, 255');
   const grey = make('112, 126, 150');
-  const flakes = Array.from({length: Math.round(Math.min(190, 46 + (w * h) / 8200))}, () => {
+  const flakes = kept?.w === w ? kept.flakes : Array.from({length: Math.round(Math.min(190, 46 + (w * h) / 8200))}, () => {
     // Most are far away and small. A few drift past close to the eye, large and out of focus.
     const near = Math.random() ** 3.2;
     const close = near > 0.8;
@@ -39,6 +42,7 @@ function setup(w, h, s) {
       art: close ? 3 : Math.floor(Math.random() * 3),
     };
   });
+  kept = {w, flakes};
   return (x, t, dt) => {
     x.setTransform(s, 0, 0, s, 0, 0);
     x.clearRect(0, 0, w, h);

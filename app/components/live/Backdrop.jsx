@@ -1,4 +1,8 @@
 import {useEffect, useRef} from 'react';
+import {freeGraphics, pacer, watchSpeed} from '~/lib/pace.js';
+
+// How sharp the light is drawn. A phone that can't keep up lowers it for every section at once.
+let detail = 1;
 
 /**
  * Abstract moving light behind the white sections, drawn in the page's own ink so it reverses in dark mode.
@@ -246,7 +250,11 @@ export function Backdrop({kind}) {
     let dead = false;
     let raf = 0;
     let visible = false;
-    let last = 0;
+    const due = pacer(30);
+    const speed = watchSpeed(() => (detail = Math.max(0.45, detail * 0.8)));
+    // Phones have no pointer resting on the page, so the light wanders by itself and follows the scroll.
+    const roams = matchMedia('(hover: none)').matches && !still;
+    let touched = -9999;
 
     // Nothing is set up until the section comes near the screen.
     const begin = () => {
@@ -262,8 +270,9 @@ export function Backdrop({kind}) {
       }
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        const taken = gl.isContextLost();
         // The page is fine without its backdrop, so a phone that can't draw it just stays plain.
-        console.warn(`Backdrop "${kind}" could not start.`);
+        if (!taken) console.warn(`Backdrop "${kind}" could not start.`);
         gl = null;
         dead = true;
         return false;
@@ -282,12 +291,18 @@ export function Backdrop({kind}) {
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       if (!w || !h) return;
-      const d = Math.min(window.devicePixelRatio || 1, w < 700 ? 1.5 : 1.25);
+      const d = Math.min(window.devicePixelRatio || 1, w < 700 ? 1.5 : 1.25) * detail;
       const [cw, ch] = [Math.round(w * d), Math.round(h * d)];
       if (canvas.width !== cw || canvas.height !== ch) {
         canvas.width = cw;
         canvas.height = ch;
         gl.viewport(0, 0, cw, ch);
+      }
+      if (roams && now - touched > 1500) {
+        const first = to.x < -3000;
+        to.x = w * (0.5 + 0.4 * Math.cos(now / 2900));
+        to.y = innerHeight * (0.5 + 0.22 * Math.sin(now / 2100)) - canvas.getBoundingClientRect().top;
+        if (first) Object.assign(at, to);
       }
       at.x += (to.x - at.x) * 0.12;
       at.y += (to.y - at.y) * 0.12;
@@ -302,10 +317,8 @@ export function Backdrop({kind}) {
     // Thirty frames a second is plenty for slow light, and easy on batteries.
     const tick = (now) => {
       raf = 0;
-      if (now - last > 30) {
-        last = now;
-        draw(now);
-      }
+      speed(now);
+      if (due(now)) draw(now);
       if (visible && !document.hidden && !still && !dead) raf = requestAnimationFrame(tick);
     };
     const start = () => {
@@ -314,6 +327,7 @@ export function Backdrop({kind}) {
     const move = (e) => {
       if (!visible) return;
       const box = canvas.getBoundingClientRect();
+      touched = performance.now();
       const first = to.x < -3000;
       to.x = e.clientX - box.left;
       to.y = e.clientY - box.top;
@@ -324,6 +338,12 @@ export function Backdrop({kind}) {
       gl = null;
       dead = true;
       canvas.classList.remove('ready');
+    };
+    // Phones take graphics memory back when another app is opened. Start over once it is returned.
+    const found = () => {
+      gl = null;
+      dead = false;
+      start();
     };
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -336,6 +356,7 @@ export function Backdrop({kind}) {
     addEventListener('hevzio:theme', start);
     document.addEventListener('visibilitychange', start);
     canvas.addEventListener('webglcontextlost', lost);
+    canvas.addEventListener('webglcontextrestored', found);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
@@ -344,6 +365,8 @@ export function Backdrop({kind}) {
       removeEventListener('hevzio:theme', start);
       document.removeEventListener('visibilitychange', start);
       canvas.removeEventListener('webglcontextlost', lost);
+      canvas.removeEventListener('webglcontextrestored', found);
+      freeGraphics(canvas, gl);
     };
   }, [kind]);
 

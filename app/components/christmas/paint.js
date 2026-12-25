@@ -1,4 +1,5 @@
 import {useEffect} from 'react';
+import {pacer} from '~/lib/pace.js';
 
 export const COLORS = [[255, 206, 138], [255, 48, 36], [48, 235, 92], [62, 118, 255], [255, 146, 34]];
 
@@ -38,9 +39,10 @@ export function useCanvas(ref, setup, fps, maxScale = 2) {
     let seen = false;
     let id = 0;
     let last = 0;
+    const due = pacer(fps);
     const frame = (now) => {
       id = requestAnimationFrame(frame);
-      if (now - last < 1000 / fps - 4) return;
+      if (!due(now)) return;
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       draw?.(x, now / 1000, dt);
@@ -53,8 +55,10 @@ export function useCanvas(ref, setup, fps, maxScale = 2) {
       const {clientWidth: w, clientHeight: h} = canvas;
       if (!w || !h) return;
       const s = Math.min(devicePixelRatio || 1, maxScale);
-      canvas.width = Math.round(w * s);
-      canvas.height = Math.round(h * s);
+      const [cw, ch] = [Math.round(w * s), Math.round(h * s)];
+      if (draw && canvas.width === cw && canvas.height === ch) return;
+      canvas.width = cw;
+      canvas.height = ch;
       draw = setup(w, h, s);
       draw(x, 1, 0);
     };

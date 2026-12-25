@@ -1,4 +1,5 @@
 import {useRef} from 'react';
+import {pacer} from '~/lib/pace.js';
 import {useStage} from './useStage.js';
 
 const SET = 'STARFAULT★★#%&$@*+=?!<>/\\{}[]01X7ΔΞΛ§¥'.split('');
@@ -10,6 +11,7 @@ export function GlyphRain({surge}) {
   const ref = useStage((ctx, size) => {
     let cols = [];
     let last = 0;
+    const due = pacer(20);
     const step = 20;
     const build = () => {
       const rows = Math.ceil(size.h / step) + 1;
@@ -23,7 +25,7 @@ export function GlyphRain({surge}) {
     return {
       resize: build,
       frame(now) {
-        if (now - last < 45 && !size.still) return;
+        if (!due(now) && !size.still) return;
         const dt = Math.min(0.1, (now - last) / 1000);
         last = now;
         power.current += ((surge?.current ?? 0) - power.current) * 0.12;

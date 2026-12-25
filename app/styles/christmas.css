@@ -1,5 +1,6 @@
 /* ---------- Christmas. Everything here only applies while app/lib/christmas.js says so. ---------- */
-.xm-snow { position: fixed; inset: 0; z-index: 27; width: 100%; height: 100%; pointer-events: none; }
+/* As tall as the screen gets, so the snow doesn't start over when a phone hides its address bar. */
+.xm-snow { position: fixed; left: 0; top: 0; z-index: 27; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
 .xm-lights { position: absolute; left: 0; top: 0; width: 100%; height: 58px; pointer-events: none; }
 .nav > .xm-lights { top: 100%; }
 .xm-trees { position: relative; height: clamp(250px, 32vw, 460px); overflow: hidden; container-type: size; background: #0c0c0e; pointer-events: none; }

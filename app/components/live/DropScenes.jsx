@@ -1,4 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
+import {pacer} from '~/lib/pace.js';
 import {useStage} from './useStage.js';
 
 const SEGMENTS = {
@@ -37,8 +38,33 @@ export function AlarmScene() {
     return () => clearInterval(id);
   }, []);
 
+  // Phones have no pointer resting on the page, so there the light wanders until a finger takes it.
+  const touched = useRef(-9999);
+  useEffect(() => {
+    if (!matchMedia('(hover: none)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const el = ref.current;
+    const due = pacer(30);
+    let raf = 0;
+    const tick = (now) => {
+      raf = requestAnimationFrame(tick);
+      if (!due(now) || now - touched.current < 1500) return;
+      el.style.setProperty('--x', `${50 + Math.cos(now / 2300) * 34}%`);
+      el.style.setProperty('--y', `${46 + Math.sin(now / 1700) * 24}%`);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      if (e.isIntersecting) raf = requestAnimationFrame(tick);
+    });
+    io.observe(el);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
+  }, []);
+
   const minutes = (snoozes * 9) % 60;
   const move = (e) => {
+    touched.current = performance.now();
     const box = ref.current.getBoundingClientRect();
     ref.current.style.setProperty('--x', `${((e.clientX - box.left) / box.width) * 100}%`);
     ref.current.style.setProperty('--y', `${((e.clientY - box.top) / box.height) * 100}%`);
@@ -75,6 +101,8 @@ export function StaticScene() {
     tile.height = 280;
     const g = tile.getContext('2d');
     const noise = g.createImageData(400, 280);
+    // Rolled once and read from random places, since a phone can't roll 112,000 dice 25 times a second.
+    const dice = Float32Array.from({length: 65536}, () => Math.random() ** 2.1 * 0.95);
     const wander = (t) => Math.sin(t * 0.9) * 0.6 + Math.sin(t * 2.3) * 0.4;
     const at = {x: 0.12, y: 0.3};
     const to = {x: 0.12, y: 0.3, held: false};
@@ -114,8 +142,9 @@ export function StaticScene() {
             const band = Math.exp(-(((y - 280 + roll) / 26) ** 2)) * 0.45;
             const line = 0.72 + Math.random() * 0.2 + band + (Math.random() < 0.012 ? 0.6 : 0);
             let v = 0;
+            let die = Math.floor(Math.random() * 65536);
             for (let x = 0; x < 400; x++) {
-              v = v * 0.42 + Math.random() ** 2.1 * 0.95;
+              v = v * 0.42 + dice[die++ & 65535];
               const k = Math.min(255, v * line * 205);
               const i = (y * 400 + x) * 4;
               d[i] = k * 0.92;

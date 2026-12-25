@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {STARS, studio} from './stars.js';
+import {freeGraphics, watchSpeed} from '~/lib/pace.js';
 import {fracture, inside, thick} from './shape.js';
 
 const V = THREE.Vector3;
@@ -409,22 +410,30 @@ export function createFault(canvas, {sound, tell, still, start = 0}) {
     if (pct !== told) tell({type: 'stress', value: (told = pct)});
   };
 
+  let detail = 1;
   const resize = () => {
     const [w, h] = [canvas.clientWidth, canvas.clientHeight];
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 700 ? 1.6 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 700 ? 1.6 : 1.75) * detail);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.userData.z = Math.max(5.5, 3.15 / (0.63 * camera.aspect));
     camera.position.z = camera.userData.z;
     camera.updateProjectionMatrix();
   };
+  // A phone that can't keep up draws it a little softer instead of stuttering.
+  const speed = watchSpeed(() => {
+    if (detail <= 0.55) return;
+    detail *= 0.82;
+    resize();
+  });
   resize();
   form(start);
 
   return {
     resize,
     frame(dt) {
+      speed(performance.now());
       step(Math.min(0.05, dt));
       renderer.render(scene, camera);
     },
@@ -447,6 +456,7 @@ export function createFault(canvas, {sound, tell, still, start = 0}) {
       [plain, gels].forEach((r) => r.dispose());
       soft.dispose();
       renderer.dispose();
+      freeGraphics(canvas, renderer.getContext());
     },
   };
 }
