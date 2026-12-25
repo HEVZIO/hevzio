@@ -7,6 +7,7 @@ import {HiddenSky} from '~/components/live/HiddenSky.jsx';
 import {BreakTheStar} from '~/components/fault/BreakTheStar.jsx';
 import {DropCard} from '~/components/DropCard.jsx';
 import {DROPS, OPEN_DROP} from '~/lib/drops.js';
+import {isChristmas} from '~/lib/christmas.js';
 import {Shell} from '~/components/Shell.jsx';
 import siteStyles from '~/styles/site.css?url';
 
@@ -61,7 +62,7 @@ export default function Home() {
       </section>
 
       <div className="marquee" aria-hidden="true">
-        <ScrollVelocity texts={['STARFAULT ★ DROP 01 ★ AFTER HOURS ★ ', 'HOODIES ★ ZIP-UPS ★ SWEATS ★ EST 2026 ★ ']} velocity={60} className="mq" />
+        <ScrollVelocity texts={[isChristmas() ? 'MERRY CHRISTMAS ★ STARFAULT ★ ' : 'STARFAULT ★ DROP 01 ★ AFTER HOURS ★ ', 'HOODIES ★ ZIP-UPS ★ SWEATS ★ EST 2026 ★ ']} velocity={60} className="mq" />
       </div>
 
       <section className="story backed" id="story">

@@ -1,6 +1,10 @@
 import {useRef, useState} from 'react';
 import {Mark} from '~/components/site/Mark.jsx';
 import {Arcade} from '~/components/games/Arcade.jsx';
+import {LightString} from '~/components/christmas/LightString.jsx';
+import {SnowCap} from '~/components/christmas/SnowCap.jsx';
+import {TreeLine} from '~/components/christmas/TreeLine.jsx';
+import {isChristmas} from '~/lib/christmas.js';
 import {DropLock} from './DropLock.jsx';
 import {GlyphRain} from './GlyphRain.jsx';
 import {LineCount} from './LineCount.jsx';
@@ -14,6 +18,7 @@ export function ComingSoon({watch = true}) {
   const surge = useRef(0);
   const [step, setStep] = useState('locked');
   const {open, line} = useOpening(watch);
+  const christmas = isChristmas();
   const heard = (next) => {
     surge.current = next === 'cracking' ? 1 : next === 'typing' ? 0.45 : 0;
     setStep(next);
@@ -22,8 +27,11 @@ export function ComingSoon({watch = true}) {
     <main className="soon">
       <div className="soon-top">
         <GlyphRain surge={surge} />
+        {christmas && <TreeLine />}
+        {christmas && <LightString />}
         <Mark className="soon-mark" />
         <section className={`tm ${step}`} aria-label="The line">
+          {christmas && <SnowCap />}
           <div className="tm-bar" aria-hidden="true"><span>starfault://line</span><span>{open ? 'open' : step === 'in' ? 'in line' : step === 'open' ? 'unlocked' : 'locked'}</span></div>
           <div className="tm-body">
             {open ? (

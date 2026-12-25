@@ -10,6 +10,9 @@ import {Mark} from '~/components/site/Mark.jsx';
 import {Icon} from '~/components/site/Icons.jsx';
 import {SearchPanel} from '~/components/site/Search.jsx';
 import {BackToTop, ConfirmModal, ProgressBars, ThemeToggle, ToastProvider, useToast} from '~/components/site/ui.jsx';
+import {LightString} from '~/components/christmas/LightString.jsx';
+import {TreeLine} from '~/components/christmas/TreeLine.jsx';
+import {isChristmas} from '~/lib/christmas.js';
 import {useTouchLife} from '~/components/live/useTouchLife.js';
 
 // Photos bundled with the site, used when a colorway has no image in Shopify yet.
@@ -99,6 +102,7 @@ export function Shell({children}) {
             </Await>
           </Suspense>
           <button type="button" className="icon-btn menu-btn" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-controls="menu" aria-label={menu ? 'Close menu' : 'Open menu'}><Icon name={menu ? 'close' : 'menu'} /></button>
+          {isChristmas() && !menu && <LightString />}
         </header>
         <nav id="menu" className={`menu ${menu ? 'show' : ''}`} aria-label="Menu" inert={menu ? undefined : ''}>
           {PAGES.map(([to, name]) => <Link key={to} to={to} onClick={() => setMenu(false)}>{name}</Link>)}
@@ -109,6 +113,7 @@ export function Shell({children}) {
 
         <main id="main" tabIndex={-1}>{children}</main>
 
+        {isChristmas() && <TreeLine />}
         <footer className="foot backed">
           <Backdrop kind="signal" />
           <div className="wrap fgrid">

@@ -1,6 +1,7 @@
 import {useLoaderData} from 'react-router';
 import ScrollVelocity from '~/components/rb/ScrollVelocity.jsx';
 import {Backdrop} from '~/components/live/Backdrop.jsx';
+import {isChristmas} from '~/lib/christmas.js';
 import {Shell} from '~/components/Shell.jsx';
 import {ProductCard} from '~/components/ProductCard.jsx';
 import {PRODUCT_FIELDS} from '~/components/ProductBuy.jsx';
@@ -47,7 +48,7 @@ export default function Shop() {
         </div>
       </section>
       <div className="marquee" aria-hidden="true">
-        <ScrollVelocity texts={['STARFAULT ★ AFTER HOURS ★ EST 2026 ★ ']} velocity={50} className="mq" />
+        <ScrollVelocity texts={[isChristmas() ? 'MERRY CHRISTMAS ★ STARFAULT ★ ' : 'STARFAULT ★ AFTER HOURS ★ EST 2026 ★ ']} velocity={50} className="mq" />
       </div>
     </Shell>
   );

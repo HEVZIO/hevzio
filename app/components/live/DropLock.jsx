@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import {Link, useFetcher} from 'react-router';
 import {Icon} from '~/components/site/Icons.jsx';
 import {NotifySwitch} from './notify.jsx';
+import {isChristmas} from '~/lib/christmas.js';
 import {CONTACT_EMAIL} from '~/lib/siteInfo.js';
 
 const WORD = 'AFTERHOURS';
@@ -155,7 +156,7 @@ export function DropLock({onStep}) {
   }
   return (
     <>
-      <Log lines={running ? ['> connect starfault.line', 'secure channel open.', '> unlock --key'] : ['> connect starfault.line', 'site offline. line is open.']} />
+      <Log lines={running ? ['> connect starfault.line', 'secure channel open.', '> unlock --key'] : ['> connect starfault.line', isChristmas() ? 'site offline. merry christmas.' : 'site offline. line is open.']} />
       <h1>Get in line</h1>
       {running ? (
         <div className={`lock-box ${cracked ? 'cracked' : ''}`}>

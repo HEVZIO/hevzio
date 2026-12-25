@@ -14,8 +14,11 @@ import favicon from '~/assets/favicon.svg';
 import resetStyles from '~/styles/reset.css?url';
 import appStyles from '~/styles/app.css?url';
 import soonStyles from '~/styles/coming-soon.css?url';
+import christmasStyles from '~/styles/christmas.css?url';
 import siteStyles from '~/styles/site.css?url';
 import {NotHere} from '~/components/site/NotHere.jsx';
+import {Snowfall} from '~/components/christmas/Snowfall.jsx';
+import {isChristmas} from '~/lib/christmas.js';
 import {isClosed} from '~/lib/siteSwitch.js';
 import {ComingSoon} from '~/components/live/ComingSoon.jsx';
 
@@ -136,22 +139,27 @@ function loadDeferredData({context}) {
  */
 export function Layout({children}) {
   const nonce = useNonce();
+  const christmas = isChristmas();
+  // Snow and lights need the dark, so at Christmas it is the default. A saved choice still wins.
+  const usual = christmas ? 'dark' : 'light';
 
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    <html lang="en" data-theme={usual} data-xmas={christmas ? '' : undefined} suppressHydrationWarning>
       <head>
-        {/* Runs before anything is drawn, so a saved dark mode never flashes light first. */}
-        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{__html: "try{if(localStorage.getItem('stunna-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}"}} />
+        {/* Runs before anything is drawn, so a saved choice of light or dark never flashes the other one first. */}
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{__html: "try{var t=localStorage.getItem('stunna-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}"}} />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <link rel="stylesheet" href={resetStyles}></link>
         <link rel="stylesheet" href={appStyles}></link>
         <link rel="stylesheet" href={soonStyles}></link>
+        {christmas && <link rel="stylesheet" href={christmasStyles}></link>}
         <Meta />
         <Links />
       </head>
       <body>
         {children}
+        {christmas && <Snowfall />}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
       </body>

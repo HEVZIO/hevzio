@@ -1,0 +1,21 @@
+/* ---------- Christmas. Everything here only applies while app/lib/christmas.js says so. ---------- */
+.xm-snow { position: fixed; inset: 0; z-index: 27; width: 100%; height: 100%; pointer-events: none; }
+.xm-lights { position: absolute; left: 0; top: 0; width: 100%; height: 58px; pointer-events: none; }
+.nav > .xm-lights { top: 100%; }
+.xm-trees { position: relative; height: clamp(250px, 32vw, 460px); overflow: hidden; container-type: size; background: #0c0c0e; pointer-events: none; }
+.xm-trees > div { position: absolute; left: 50%; bottom: 0; width: max(100cqw, 315.8cqh); aspect-ratio: 2400 / 760; transform: translateX(-50%); }
+.xm-trees img, .xm-trees canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.xm-cap { position: absolute; left: -6px; right: -6px; top: -26px; width: calc(100% + 12px); height: 32px; pointer-events: none; }
+
+[data-xmas] { --xm-red: #b3121f; }
+[data-xmas] :is(.cta, .tm-btn), [data-xmas] .soon a.tm-btn { background: var(--xm-red); border-color: var(--xm-red); color: #fff; }
+[data-xmas] :is(.cta, .tm-btn):hover:not(:disabled), [data-xmas] .soon a.tm-btn:hover { background: #fff; border-color: #fff; color: #0c0c0e; }
+[data-xmas][data-theme='light'] .cta:hover { background: #111113; border-color: #111113; color: #fff; }
+[data-xmas] .marquee { background: #8d0e18; }
+
+/* the closed screen */
+[data-xmas] .soon .xm-trees { position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; height: min(74svh, 640px); background: none; }
+[data-xmas] .soon-rain { opacity: 0.3; }
+[data-xmas] .tm { position: relative; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7); }
+[data-xmas] .tm-bar { background: var(--xm-red); color: #fff; }
+[data-xmas] .soon-down { text-shadow: 0 1px 8px #000, 0 0 2px #000; }
